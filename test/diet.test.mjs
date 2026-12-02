@@ -184,3 +184,124 @@ test('validator aliases, nulls and invalid numeric/date inputs are handled witho
   assert.ok(!JSON.stringify(invalid).includes('NaN'));
   assert.equal(calculateDietPlan(p, readings, 'invalid').checkedAt, null);
 });
+
+test('intensity changes the proposed step and observation interval without changing calories from meal frequency', () => {
+  const p = profile(); p.diet = { mode: 'gentle' };
+  const gentle = calculate(p);
+  assert.equal(gentle.calories.dailyKcal, 292.5);
+  assert.equal(gentle.calories.adjustment.percent, -2.5);
+  assert.equal(gentle.dietStrategy.minimumDaysBetweenChanges, 21);
+  assert.deepEqual(gentle.dietStrategy.preferredLossRangePercentPerWeek, [0.5, 1]);
+  assert.equal(gentle.dietStrategy.reviewStatus, 'eligible');
+  assert.equal(gentle.dietStrategy.nextReviewAt, at(0));
+  assert.equal(gentle.recalculation.scope, 'recommendation_only');
+  assert.equal(gentle.recalculation.hardwareWrites, false);
+  p.meals = { count: 3, timingMode: 'window', windowStart: '06:00', windowEnd: '22:00' };
+  const moreSpacing = calculate(p);
+  assert.equal(moreSpacing.calories.dailyKcal, gentle.calories.dailyKcal);
+  assert.equal(moreSpacing.schedule.totalDailyKcalWithExtrasAndTopUp, gentle.schedule.totalDailyKcalWithExtrasAndTopUp);
+});
+
+test('gentle review dates require both a stable intake period and enough observed weight days', () => {
+  const p = profile(); p.diet = { mode: 'gentle' };
+  p.intake = { dailyKcal: 300, since: at(14), changedAt: at(14) };
+  const waiting = calculate(p, weights([6, 6, 6], [14, 7, 0]));
+  assert.equal(waiting.calories.dailyKcal, 300);
+  assert.equal(waiting.readiness.trendAdjustment, false);
+  assert.equal(waiting.dietStrategy.nextReviewAt, at(-7));
+  assert.equal(waiting.dietStrategy.reviewStatus, 'waiting');
+  assert.ok(waiting.dietStrategy.heldReasons.some(reason => reason.includes('21 days')));
+  const oneDay = calculate(p, weights([6], [0]));
+  assert.equal(oneDay.dietStrategy.nextReviewAt, at(-21));
+  assert.equal(oneDay.dietStrategy.reviewDateIsConditional, true);
+  p.intake.since = at(28); p.intake.changedAt = at(28);
+  const tooFew = calculate(p, weights([6, 6], [28, 0]));
+  assert.equal(tooFew.dietStrategy.nextReviewAt, null);
+  assert.equal(tooFew.dietStrategy.reviewStatus, 'held');
+  assert.ok(tooFew.dietStrategy.heldReasons.some(reason => reason.includes('three different days')));
+});
+
+test('hold, maintenance, and medical modes cannot bypass clinical or weight-loss eligibility', () => {
+  const p = profile(); p.diet = { mode: 'hold' };
+  const hold = calculate(p);
+  assert.equal(hold.calories.dailyKcal, 300); assert.equal(hold.calories.adjustment.percent, 0);
+  assert.equal(hold.dietStrategy.maximumPercentPerReview, 0);
+  assert.equal(hold.dietStrategy.reviewStatus, 'fixed'); assert.equal(hold.dietStrategy.nextReviewAt, null);
+  for (const mode of ['hold', 'gentle', 'standard', 'clinician']) {
+    p.diet.mode = mode; p.health.urinaryHistory = true;
+    const missingClinical = calculate(p);
+    assert.equal(missingClinical.status, 'needs_clinician'); assert.equal(missingClinical.schedule, null);
+    assert.equal(missingClinical.calories.dailyKcal, null);
+  }
+  p.health.urinaryHistory = false; p.diet.mode = 'standard'; p.goal = 'maintain';
+  const maintenance = calculate(p);
+  assert.equal(maintenance.dietStrategy.mode, 'hold'); assert.equal(maintenance.dietStrategy.requestedMode, 'standard');
+  assert.equal(maintenance.calories.dailyKcal, 300); assert.equal(maintenance.readiness.trendAdjustment, false);
+  p.goal = 'lose'; p.diet.mode = 'clinician';
+  assert.equal(calculate(p).status, 'needs_clinician');
+  p.veterinarian = { dailyKcal: 300, targetWeightKg: 5, allowTrendAdjustment: false };
+  const fixed = calculate(p);
+  assert.equal(fixed.ready, true); assert.equal(fixed.dietStrategy.eligible, false);
+  assert.deepEqual(fixed.dietStrategy.effectiveCalorieBounds, { minimumDailyKcal: 300, maximumDailyKcal: 300, referenceRerRequiresReview: false });
+  assert.ok(fixed.dietStrategy.heldReasons.some(reason => reason.includes('explicitly allowed')));
+  p.veterinarian.minDailyKcal = 290; p.veterinarian.allowTrendAdjustment = true;
+  const authorized = calculate(p);
+  assert.equal(authorized.calories.dailyKcal, 290); assert.equal(authorized.dietStrategy.eligible, true);
+});
+
+test('loss above a preset preference holds intake without labeling the cat healthy or increasing intensity', () => {
+  const readings = weights([6, 5.85, 5.7]); // 1.25%/week, below the clinical 2% reference ceiling.
+  const p = profile(); p.diet = { mode: 'standard' };
+  const plan = calculate(p, readings);
+  assert.equal(plan.calories.dailyKcal, 300); assert.equal(plan.calories.adjustment.percent, 0);
+  assert.equal(plan.dietStrategy.eligible, false); assert.equal(plan.dietStrategy.reviewStatus, 'held');
+  assert.ok(plan.warnings.some(warning => warning.code === 'ABOVE_PREFERRED_LOSS'));
+  assert.equal(plan.status, 'ready');
+  p.diet.mode = 'clinician'; p.veterinarian = { dailyKcal: 300, targetWeightKg: 5, minDailyKcal: 270, allowTrendAdjustment: true };
+  const clinical = calculate(p, readings);
+  assert.equal(clinical.calories.dailyKcal, 300); assert.equal(clinical.dietStrategy.eligible, true);
+  assert.ok(!clinical.warnings.some(warning => warning.code === 'ABOVE_PREFERRED_LOSS'));
+});
+
+test('recent consistent rapid loss is detected even after an earlier plateau and a changed intake date', () => {
+  const p = profile(); p.intake.changedAt = at(1);
+  const readings = weights([6, 6, 6, 6, 6, 5.7, 5.4], [42, 35, 28, 21, 14, 7, 0]);
+  const plan = calculate(p, readings);
+  assert.equal(plan.trend.eligible, false);
+  assert.equal(plan.trend.recentSafetyPeriod.lossPercentPerWeek, 5);
+  assert.equal(plan.status, 'needs_clinician'); assert.equal(plan.calories.dailyKcal, null);
+  assert.equal(plan.schedule, null); assert.equal(plan.dietStrategy.nextReviewAt, null);
+});
+
+test('meal windows cross midnight, honor selected timing mode, and keep remainder calories explicit', () => {
+  const p = profile();
+  p.meals = { count: 3, timingMode: 'window', windowStart: '22:00', windowEnd: '06:00', times: ['12:00'], distribution: 'later', maxPortionsPerMeal: 4 };
+  const plan = calculate(p);
+  assert.deepEqual(plan.schedule.meals.map(meal => meal.time), ['22:00', '02:00', '06:00']);
+  assert.deepEqual(plan.schedule.meals.map(meal => meal.portions), [3, 4, 4]);
+  assert.equal(plan.schedule.totalDailyKcalWithExtrasAndTopUp, 285);
+  assert.equal(plan.schedule.manualTopUpKcal, 15);
+  assert.equal(plan.schedule.timingMode, 'window');
+  assert.equal(plan.schedule.windowStart, '22:00'); assert.equal(plan.schedule.windowEnd, '06:00');
+  assert.equal(plan.schedule.automaticWrites, false);
+  p.meals.distribution = 'earlier';
+  assert.deepEqual(calculate(p).schedule.meals.map(meal => meal.portions), [4, 4, 3]);
+  p.meals = { count: 4, timingMode: 'evenly_spaced', times: ['not-applied'] };
+  assert.deepEqual(calculate(p).schedule.meals.map(meal => meal.time), ['00:00', '06:00', '12:00', '18:00']);
+  p.meals = { count: 1, timingMode: 'window', windowStart: '08:00', windowEnd: '20:00' };
+  assert.equal(calculate(p).schedule.meals[0].time, '08:00');
+});
+
+test('invalid mode, missing muscle assessment, and impossible meal windows never become a usable schedule', () => {
+  const p = profile(); p.diet = { mode: 'extreme' };
+  assert.equal(calculate(p).ready, false); assert.equal(calculate(p).schedule, null);
+  p.diet.mode = 'gentle'; delete p.muscleCondition;
+  assert.ok(calculate(p).needsData.some(need => need.field === 'muscleCondition' && need.blocking));
+  p.muscleCondition = 'normal';
+  for (const window of [{ windowStart: '08:00', windowEnd: '08:00' }, { windowStart: '08:00' }, { windowStart: '08:00', windowEnd: '08:01' }]) {
+    p.meals = { count: 4, timingMode: 'window', ...window };
+    assert.equal(calculate(p).schedule, null);
+  }
+  p.meals = { count: 4, times: null };
+  assert.equal(calculate(p).schedule, null);
+});

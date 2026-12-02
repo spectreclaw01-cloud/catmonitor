@@ -6,9 +6,11 @@ A private household dashboard for connected PETLIBRO RFID feeders and AIR PET li
 
 * iOS-style responsive cards and action sheets, with explicit Light, Night and System appearance. Night is the initial default and the selection is remembered.
 * Live device summaries, feeding plans, activity history, litter-box state and supported physical/settings controls.
-* Individual cat profiles with body condition, chest, abdomen, body length, hindlimb length, medical context, measured weights and preferred display units.
+* Individual cat profiles with editable, dated chest, abdomen, body length, hindlimb length, body-condition and weight history. Progress shows changes since the previous measurement and baseline; corrections retain the original record.
 * A transparent calorie-budget and meal calculator using measured food energy density and feeder calibration. Wet food and treats are included in the budget.
+* Hold, Gentle, Standard and Clinician-guided diet policies with bounded reviews, plus meal count, timing windows and portion distribution. New supported measurements recalculate the proposal.
 * Optional import of vendor-identified litter-box weight events after the owner confirms units and provides a recent manual scale baseline. Unknown visits are never assigned from weight alone.
+* Per-cat observed bathroom visits, last visit and coverage context alongside body progress. Machine activity is not labeled as confirmed poop or urine.
 * Private persistent profiles, observations and maintenance logs with conditional writes to prevent one session overwriting another.
 * Advance food-refill, waste-drawer, cleaning, litter-change and replacement reminders, with confidence and evidence displayed.
 * An external hourly ChatGPT/Gmail monitor workflow for the owner's authorized maintenance alerts.
@@ -20,6 +22,8 @@ Body measurements are recorded as context; they do not determine an ideal body w
 A meal-frequency choice divides the daily budget rather than increasing it. The dashboard shows the proposed times and amounts before an owner changes the feeder plan. No food is automatically reduced because a cat visits the litter box, and no medical inference labels a machine visit as stool or urine.
 
 The trend model requires multiple days of consistent measurements. Medical/urinary history, reduced appetite, excessive loss, uncertain calibration or missing data restrict or block new recommendations. Clinical references and product-specific bounds are documented in [the diet model](docs/diet-model.md). The software is a planning aid, not a diagnosis or a substitute for an individualized veterinary feeding plan.
+
+Add each new body measurement with its actual date. Existing measurements with an unknown date remain an undated baseline instead of becoming a new reading on deployment. A correction appends a replacement and keeps the original for audit. A smaller or larger girth is reported as a measurement change; the app does not equate it with a proven change in body fat. See [measurement history](docs/measurement-history.md) for correction and progress behavior and [bathroom and weight context](docs/bathroom-model.md) for the event-identity and coverage rules.
 
 ## Maintenance learning
 
@@ -72,7 +76,7 @@ Variable names are documented here; their values are never source files. The app
 | `GET /api/catmonitor` | Saved profiles/history, calculated plans and maintenance forecasts |
 | `GET /api/catmonitor?refresh=1` | Refresh bounded telemetry and save observations; no physical action |
 | `GET /api/catmonitor?view=alerts&refresh=1` | Private forecast/alert feed for the authorized monitor |
-| `POST /api/catmonitor` | Save a profile, dated weight, actual maintenance event or preferences |
+| `POST /api/catmonitor` | Save a profile, dated body/weight measurement or correction, actual maintenance event or preferences |
 
 The old `/api/check` and `/api/airpet` GET routes redirect to the shared device entry point. `POST /api/catmonitor` requires `X-Catmonitor-Action: 1`, JSON, the current revision and a same-origin request. Saves support stable record IDs and optional request IDs; clients do not automatically retry a timed-out mutation.
 

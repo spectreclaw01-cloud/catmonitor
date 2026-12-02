@@ -18,7 +18,7 @@ export function createHandler({service=createCatmonitorService()}={}) {
       if(!/^application\/json(?:\s*;|$)/i.test(req.headers?.['content-type']||''))throw new StateError('JSON_REQUIRED','Use a JSON request.',415);
       let body=req.body;if(Buffer.isBuffer(body))body=body.toString('utf8');if(typeof body==='string'){if(Buffer.byteLength(body)>64_000)throw new StateError('BODY_TOO_LARGE','This save request is too large.',413);try{body=JSON.parse(body);}catch{throw new StateError('INVALID_JSON','The save request is invalid.');}}
       if(!body||typeof body!=='object'||Array.isArray(body)||Buffer.byteLength(JSON.stringify(body))>64_000)throw new StateError('INVALID_BODY','The save request is invalid.');
-      const allowed=['operation','revision','requestId','profile','measurement','event','settings'];if(Object.keys(body).some(k=>!allowed.includes(k)))throw new StateError('UNKNOWN_FIELD','The save request contains an unsupported field.');
+      const allowed=['operation','revision','requestId','profile','measurement','bodyMeasurement','event','settings'];if(Object.keys(body).some(k=>!allowed.includes(k)))throw new StateError('UNKNOWN_FIELD','The save request contains an unsupported field.');
       return res.status(200).json(await service.mutate(body));
     } catch(error) {
       const known=error instanceof StateError;return res.status(known?error.status:503).json({ok:false,error:{code:known?error.code:'CATMONITOR_UNAVAILABLE',message:known?error.message:'CatMonitor data could not be loaded. Existing device schedules have not been changed.'}});
