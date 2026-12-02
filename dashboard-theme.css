@@ -8,7 +8,7 @@
   --surface: #f3f0e9;
   --surface-secondary: #eeebe3;
   --ink: #29374a;
-  --muted: #6c7580;
+  --muted: #626d79;
   --line: #e5e1d8;
   --blue: #965a3c;
   --blue-soft: #fae9dd;
@@ -25,13 +25,13 @@
   --accent-hover: #e9ae87;
   --accent-ink: #4b3023;
   --accent-soft: #fae9dd;
-  --apricot: #a06545;
+  --apricot: #905434;
   --apricot-fill: #edbd9c;
   --apricot-soft: #f8e9dc;
-  --mint: #527f6e;
+  --mint: #446e5d;
   --mint-fill: #a8c6b9;
   --mint-soft: #e9f1e9;
-  --lavender: #81729d;
+  --lavender: #70608c;
   --lavender-fill: #c4b7d5;
   --lavender-soft: #f0ecf7;
   --scene-halo: #efe5d6;
@@ -175,6 +175,7 @@ html[data-theme] .sheet-submit:hover:not(:disabled) { background: var(--accent-h
 .hero-actions .refresh span { position: static; width: auto; height: auto; clip: auto; overflow: visible; }
 .hero-link { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; color: var(--ink); text-decoration: none; font-size: 12.5px; font-weight: 600; }
 .hero-link span { color: var(--blue); font-size: 17px; }
+.hero-link > svg { width: 15px; height: 15px; color: var(--blue); }
 .hero-link:hover { color: var(--blue); }
 .hero-art { position: relative; min-width: 0; width: 100%; max-width: 420px; margin: -8px auto 0; align-self: center; text-align: center; }
 .hero-art > svg { display: block; width: 100%; height: auto; max-height: 262px; overflow: visible; stroke: none; }
@@ -182,7 +183,7 @@ html[data-theme] .sheet-submit:hover:not(:disabled) { background: var(--accent-h
 .scene-caption svg { width: 13px; height: 13px; opacity: .8; }
 
 /* A compact, factual overview gives the page a useful first glance. */
-.daily-overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; margin: 0 0 30px; }
+.daily-overview { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; margin: 0 0 30px; }
 .daily-overview:empty { display: none; }
 .cm-overview-item { display: flex; align-items: center; gap: 15px; min-width: 0; padding: 17px 19px; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); box-shadow: var(--shadow); }
 .cm-overview-icon { display: grid; place-items: center; width: 43px; height: 43px; flex-shrink: 0; border-radius: 14px; background: var(--apricot-soft); color: var(--apricot); }
@@ -236,7 +237,7 @@ html[data-theme] .cm-avatar {
   box-shadow: inset 0 1px 0 #ffffff0d;
 }
 html[data-theme] .cat-avatar.alternate { background: var(--cat-accent-soft, var(--mint-soft)); color: var(--cat-accent, var(--mint)); }
-.cm-avatar .cm-cat-art { display: block; width: 59px; height: 59px; stroke: none; }
+.cat-card .cm-avatar svg.cm-cat-art { display: block; width: 59px; height: 59px; stroke: none; }
 .cat-avatar > svg:not(.cm-cat-art) { width: 40px; height: 40px; }
 .owner-card-head .cat-copy, .cm-cat-identity .cat-copy { flex: 1; min-width: 0; }
 .owner-card-head h3, .cm-cat-identity h3 { margin: 0; font-size: 27px; font-weight: 730; letter-spacing: -.8px; line-height: 1.15; overflow-wrap: anywhere; }
@@ -490,6 +491,7 @@ html[data-theme] .dock {
 /* Tablet keeps the device panels full-width, while cards retain a useful grid. */
 @media (max-width: 1050px) {
   .wrap { padding-right: 28px; padding-left: 28px; }
+  .daily-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); padding: 27px 29px; }
   .hero h1 { font-size: 46px; letter-spacing: -1.7px; }
   .hero-art > svg { max-height: 228px; }
@@ -498,7 +500,7 @@ html[data-theme] .dock {
   .feeder-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .maintenance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (min-width: 901px) and (max-width: 1150px) {
+@media (min-width: 1051px) and (max-width: 1150px) {
   .control-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
@@ -574,7 +576,7 @@ html[data-theme] .dock {
   .cats { grid-template-columns: 1fr; gap: 15px; }
   .cat-card.owner-cat, .cat-card.reference-cat { padding: 21px; border-radius: 24px; }
   html[data-theme] .cm-avatar, html[data-theme] .cat-avatar { width: 64px; height: 64px; border-radius: 21px; }
-  .cm-avatar .cm-cat-art { width: 57px; height: 57px; }
+  .cat-card .cm-avatar svg.cm-cat-art { width: 57px; height: 57px; }
   .owner-card-head h3, .cm-cat-identity h3 { font-size: 27px; }
   .owner-card-head p, .cm-cat-identity p { font-size: 11.5px; }
   .weight-summary { margin-top: 20px; }

@@ -21,6 +21,8 @@ The home page keeps cat profiles, meals, litter-box controls and care reminders 
 
 The theme lives in `dashboard-theme.css`, loaded after the base styles. The illustrations are local SVG markup, so the dashboard does not need external images or font services. Keyboard focus, reduced-motion preferences and the existing action confirmations are retained.
 
+For manual layout review, `/dev/viewport.html` displays the actual dashboard at phone, tablet and desktop widths. It uses the same protected deployment and saved household data; it is not a demo household.
+
 ## How food planning works
 
 Body measurements are recorded as context; they do not determine an ideal body weight by themselves. The calculator uses current measured weight, body condition, a working target, verified food calories, all daily extras, and weighed grams per feeder portion. It translates a clinician-entered calorie budget or a logged current intake into whole feeder portions plus any separately weighed remainder.

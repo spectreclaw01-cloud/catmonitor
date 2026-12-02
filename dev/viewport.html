@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>CatMonitor · Layout preview</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#0d1420;color:#efece6;font:14px/1.5 system-ui,sans-serif}header{display:flex;gap:20px;align-items:center;justify-content:space-between;max-width:1320px;margin:auto;padding:14px 22px}h1{font-size:16px;margin:0}p{font-size:11px;color:#aab5c3;margin:2px 0 0}.choices{display:flex;gap:5px;flex-wrap:wrap}button,a{min-height:36px;padding:7px 12px;border:1px solid #3a4a61;border-radius:10px;background:#1a283b;color:#efece6;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#edb794;color:#34271f;border-color:#edb794}button:focus-visible,a:focus-visible{outline:3px solid #edb794;outline-offset:2px}a{font-size:12px;text-decoration:none;display:inline-flex;align-items:center}main{overflow:auto;padding:0 20px 20px}iframe{display:block;width:390px;height:844px;max-width:none;border:1px solid #3a4a61;border-radius:20px;margin:0 auto;background:#111b2a;box-shadow:0 16px 50px #0005}@media(max-width:700px){header{align-items:flex-start;flex-direction:column;gap:10px}}
+  </style>
+</head>
+<body>
+  <header><div><h1>CatMonitor layout preview</h1><p>The live dashboard at a fixed viewport width.</p></div><div class="choices" role="group" aria-label="Preview width"><button data-width="390" aria-pressed="true">Phone · 390</button><button data-width="768" aria-pressed="false">Tablet · 768</button><button data-width="1024" aria-pressed="false">Tablet · 1024</button><button data-width="1280" aria-pressed="false">Desktop · 1280</button><a href="/">Open dashboard</a></div></header>
+  <main><iframe id="preview" title="CatMonitor responsive preview" src="/" width="390" height="844"></iframe></main>
+  <script>
+    document.querySelectorAll('[data-width]').forEach(button=>button.addEventListener('click',()=>{document.getElementById('preview').style.width=button.dataset.width+'px';document.querySelectorAll('[data-width]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));}));
+  </script>
+</body>
+</html>
