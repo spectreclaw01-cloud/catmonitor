@@ -4,7 +4,7 @@ A private household dashboard for connected PETLIBRO RFID feeders and AIR PET li
 
 ## Included
 
-* iOS-style responsive cards and action sheets, with explicit Light, Night and System appearance. Night is the initial default and the selection is remembered.
+* A cozy, cat-themed dashboard with native SVG illustrations, individual profile accents, an at-a-glance home summary, and responsive cards and action sheets. Light uses warm cream and sage; Night uses midnight navy and apricot. Light, Night and System appearance are explicit, with Night as the initial default and the selection remembered.
 * Live device summaries, feeding plans, activity history, litter-box state and supported physical/settings controls.
 * Individual cat profiles with editable, dated chest, abdomen, body length, hindlimb length, body-condition and weight history. Progress shows changes since the previous measurement and baseline; corrections retain the original record.
 * A transparent calorie-budget and meal calculator using measured food energy density and feeder calibration. Named foods, label links, can size, fractional-can servings and wet-meal windows are editable; wet food and treats are included once in the budget.
@@ -14,6 +14,12 @@ A private household dashboard for connected PETLIBRO RFID feeders and AIR PET li
 * Private persistent profiles, observations and maintenance logs with conditional writes to prevent one session overwriting another.
 * Advance food-refill, waste-drawer, cleaning, litter-change and replacement reminders, with confidence and evidence displayed. Desiccant alerts have a persistent per-feeder silence/enable button; the actual reminder remains visible.
 * An external hourly ChatGPT/Gmail monitor workflow for the owner's authorized maintenance alerts.
+
+## Dashboard appearance
+
+The home page keeps cat profiles, meals, litter-box controls and care reminders together. Detailed food information, cleaning schedules and device settings expand on request. Daily summaries use the saved household data; an unrecorded weight or an incomplete forecast stays visibly incomplete. Appearance changes do not alter device schedules, calorie calculations, health restrictions or maintenance settings.
+
+The theme lives in `dashboard-theme.css`, loaded after the base styles. The illustrations are local SVG markup, so the dashboard does not need external images or font services. Keyboard focus, reduced-motion preferences and the existing action confirmations are retained.
 
 ## How food planning works
 
@@ -91,3 +97,4 @@ Follow [the notification-monitor runbook](docs/notification-monitor.md) to confi
 All vendor actions are allowlisted. Accepted delivery, confirmed state and uncertain outcomes are distinct. Physical operations are not deployment smoke tests. Firmware installation, device removal, factory reset, sensor disabling, RFID rebinding and unverified emptying commands are not exposed. See [device-control scope](docs/device-controls.md).
 
 The integration uses independently documented vendor protocols, not an official vendor partnership. Provider interfaces can change. The tests cover protocol frames, state eligibility, read-only session recovery, action serialization, persistent-write conflicts, forecast behavior and diet-calculation safeguards.
+

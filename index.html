@@ -6,11 +6,12 @@
   <meta name="color-scheme" content="dark light">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="CatMonitor">
-  <meta name="theme-color" id="theme-color" content="#000000">
+  <meta name="theme-color" id="theme-color" content="#111b2a">
   <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/svg+xml" href="/assets/catmonitor-icon.svg">
   <title>CatMonitor · Food/Poop Weight Control</title>
   <script>
-    (()=>{let choice='night';try{const saved=localStorage.getItem('catmonitor.theme');if(['light','night','system'].includes(saved))choice=saved;}catch{}const theme=choice==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'night':'light'):choice;document.documentElement.dataset.theme=theme;document.documentElement.dataset.themeChoice=choice;document.documentElement.style.colorScheme=theme==='night'?'dark':'light';document.documentElement.style.backgroundColor=theme==='night'?'#000000':'#f2f2f7';})();
+    (()=>{let choice='night';try{const saved=localStorage.getItem('catmonitor.theme');if(['light','night','system'].includes(saved))choice=saved;}catch{}const theme=choice==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'night':'light'):choice;document.documentElement.dataset.theme=theme;document.documentElement.dataset.themeChoice=choice;document.documentElement.style.colorScheme=theme==='night'?'dark':'light';document.documentElement.style.backgroundColor=theme==='night'?'#111b2a':'#f8f5f0';})();
   </script>
   <style>
     :root{color-scheme:light dark;--bg:#f2f2f7;--paper:#fff;--ink:#1c1c1e;--muted:#6e6e76;--line:#e5e5ea;--green:#248a3d;--green-soft:#e8f5ec;--orange:#b76510;--orange-soft:#fff2df;--blue:#007aff;--blue-soft:#eaf3ff;--red:#c9342b;--red-soft:#fff0ee;--purple:#7856c9;--purple-soft:#f1ecfb;--surface:#f6f6f9;--glass:#ffffffd9;--shadow:0 2px 3px #16162602,0 12px 36px #16162604;--radius:26px}
@@ -22,8 +23,10 @@
     @keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{opacity:.35}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}@media(max-width:900px){.main-grid{grid-template-columns:1fr}.feeder-grid{grid-template-columns:1fr 1fr}.hero{margin-bottom:28px}.wrap{max-width:780px}.cat-card{padding:21px;gap:15px}.cat-avatar{width:60px;height:60px;border-radius:20px}.cat-avatar svg{width:38px;height:38px}.cat-card h3{font-size:24px}.control-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.control-tile{min-height:108px}.panel-top>.badge{font-size:11px}}@media(max-width:600px){html{scroll-padding-top:16px}.wrap{padding:23px 18px 130px}.topbar{margin-bottom:33px}.brand{font-size:14px}.brand-icon{width:35px;height:35px;border-radius:12px}.privacy{font-size:10px;padding:6px 10px}.hero{align-items:flex-end;gap:14px;margin-bottom:26px}.hero h1{font-size:38px;letter-spacing:-1.6px}.hero p{font-size:12px;line-height:1.5;max-width:260px;margin-top:11px}.hero-kicker{font-size:10px;margin-bottom:10px}.refresh{width:43px;min-height:43px;border-radius:50%;padding:0;margin-bottom:2px;flex-shrink:0}.refresh span{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden}.refresh svg{width:19px;height:19px}.cats{grid-template-columns:1fr;gap:12px}.cat-card{padding:21px;gap:18px;border-radius:22px}.cat-avatar{width:61px;height:61px;border-radius:20px}.cat-card h3{font-size:25px}.cat-detail{font-size:11px;gap:4px;margin-top:9px}.profiles-note{font-size:10px;margin-bottom:23px}.section-heading h2{font-size:17px}.text-button{font-size:11px}.panel{border-radius:23px}.panel-top{padding:21px 20px 17px;gap:8px}.panel-title{gap:10px}.panel-title h2{font-size:20px}.section-icon{width:39px;height:39px;border-radius:13px}.section-icon svg{width:22px;height:22px}.panel-top>.badge{font-size:9px;gap:4px;padding:5px 7px}.summary{padding:0 20px 19px}.device{padding:13px}.device-name{font-size:12px}.device-report{font-size:10px}.panel-actions{padding:14px 20px;gap:8px}.action{font-size:11px;min-height:41px;padding:10px 12px}.detail{padding:20px}.metrics{gap:8px}.metric{padding:12px 10px}.metric dd{font-size:20px}.metric dd.small{font-size:12px}.metric dt{font-size:9px}.feeder-grid{padding:0 20px 20px;grid-template-columns:1fr;gap:13px}.feeder-top{padding:17px 16px 13px}.feeder-actions{padding:0 16px 16px}.reading-note{margin:0 20px 20px;font-size:10px}.page-foot{flex-direction:column;gap:10px;padding-top:21px;font-size:10px}.list-title{font-size:12px}.list-end{max-width:34%;font-size:10px}.list-sub{font-size:10px}.notice{font-size:10px}.control-section{padding:0 20px 20px}.control-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.control-tile{min-height:94px;padding:14px}.sheet{inset:auto 0 0;width:100%;max-height:91dvh;border-radius:28px 28px 0 0;border:0;padding-bottom:env(safe-area-inset-bottom)}.sheet-header{padding:19px 22px 17px}.sheet-body{padding:0 22px 23px}.sheet-header h2{font-size:25px}.dock{bottom:max(15px,env(safe-area-inset-bottom));width:calc(100% - 36px);max-width:410px;padding:6px;border-radius:25px}.dock a{min-height:51px;border-radius:20px}.toast{bottom:102px}.data-grid{grid-template-columns:1fr}}
   </style>
   <link rel="stylesheet" href="/catmonitor.css">
+  <link rel="stylesheet" href="/dashboard-theme.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to dashboard</a>
   <svg aria-hidden="true" style="display:none"><defs>
     <symbol id="i-paw" viewBox="0 0 24 24"><path d="M7.1 15.7c1.4-1.2 1.7-4.3 4.9-4.3s3.5 3.1 4.9 4.3c2.7 2.3.9 5-1.2 4.2-2.7-1.1-4.7-1.1-7.4 0-2.1.8-3.9-1.9-1.2-4.2Z"/><ellipse cx="4.9" cy="9.3" rx="1.8" ry="2.5" transform="rotate(-22 4.9 9.3)"/><ellipse cx="9.4" cy="5.4" rx="1.7" ry="2.6"/><ellipse cx="14.6" cy="5.4" rx="1.7" ry="2.6"/><ellipse cx="19.1" cy="9.3" rx="1.8" ry="2.5" transform="rotate(22 19.1 9.3)"/></symbol>
     <symbol id="i-cat" viewBox="0 0 48 48"><path d="M11 21 10 8l12 8a24 24 0 0 1 5 0l11-8-1 14c3 4 4 8 2 12-3 7-24 7-28 0-2-4-2-9 0-13Z"/><path d="M18 25v2m12-2v2m-9 4 3 2 3-2m-3 2v3m-19-8 9 2m-9 5 9-2m29-5-9 2m9 5-9-2"/></symbol>
@@ -51,38 +54,75 @@
   </defs></svg>
   <div class="wrap" id="overview">
     <header>
-      <div class="topbar"><div class="brand"><span class="brand-icon"><svg aria-hidden="true"><use href="#i-paw"/></svg></span>CatMonitor</div><div class="topbar-tools"><div class="theme-switch" role="group" aria-label="Appearance"><button type="button" data-theme-choice="light">Light</button><button type="button" data-theme-choice="night" aria-pressed="true">Night</button><button type="button" data-theme-choice="system">System</button></div><button id="monitor-settings-button" class="icon-button" type="button" aria-label="CatMonitor settings"><svg aria-hidden="true"><use href="#i-settings"/></svg></button></div></div>
-      <div class="hero"><div><div class="hero-kicker"><span id="home-date">Your home</span><span id="home-availability">Checking devices</span></div><h1>CatMonitor</h1><p class="product-subtitle">Food/Poop Weight Control</p></div><button id="refresh" class="refresh" type="button"><svg aria-hidden="true"><use href="#i-refresh"/></svg><span>Refresh overview</span></button></div>
+      <div class="topbar"><a class="brand" href="#overview" aria-label="CatMonitor home"><span class="brand-icon"><svg aria-hidden="true"><use href="#i-paw"/></svg></span><span class="brand-copy">CatMonitor<small>Food, poop &amp; weight control</small></span></a><div class="topbar-tools"><div class="theme-switch" role="group" aria-label="Appearance"><button type="button" data-theme-choice="light">Light</button><button type="button" data-theme-choice="night" aria-pressed="true">Night</button><button type="button" data-theme-choice="system">System</button></div><button id="monitor-settings-button" class="icon-button" type="button" aria-label="CatMonitor settings"><svg aria-hidden="true"><use href="#i-settings"/></svg></button></div></div>
+      <div class="hero">
+        <div class="hero-content">
+          <div class="hero-kicker"><span id="home-date">Your home</span><span id="home-availability">Checking devices</span></div>
+          <p class="hero-eyebrow">A little care. Every day.</p>
+          <h1>Their little world,<br><span>in good hands.</span></h1>
+          <p class="hero-description">Meals, little habits, and growing together.<br>All your cat care in one cozy place.</p>
+          <div class="hero-actions"><button id="refresh" class="refresh" type="button"><svg aria-hidden="true"><use href="#i-refresh"/></svg><span>Refresh overview</span></button><a class="hero-link" href="#cats-panel">Meet your crew <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 440 300" role="presentation" fill="none" stroke="none">
+            <circle cx="238" cy="139" r="115" fill="var(--scene-halo,#29394b)" stroke="none"/>
+            <circle cx="345" cy="58" r="17" fill="#f0dca5" stroke="none"/>
+            <circle cx="351" cy="51" r="16" fill="var(--scene-halo,#29394b)" stroke="none"/>
+            <g stroke="#d3c3a5" stroke-width="2" opacity=".65"><path d="M113 63v9m-4.5-4.5h9M337 114v6m-3-3h6M164 37v6m-3-3h6"/></g>
+            <ellipse cx="225" cy="259" rx="176" ry="14" fill="var(--scene-shadow,#111b2a)" stroke="none" opacity=".45"/>
+            <g stroke="none"><path d="M69 230c-2-35 1-62 8-85" fill="none" stroke="#78a99a" stroke-width="4"/><path d="M72 177c-31 1-41-22-37-36 28 1 39 17 37 36Z" fill="#6e9c8d"/><path d="M74 164c23-4 32-24 24-38-21 6-27 21-24 38Z" fill="#9abb9f"/><path d="M71 206c-24-1-39-17-34-30 22-2 33 13 34 30Z" fill="#8fb6a3"/><path d="M72 198c25-2 38-20 31-32-22 3-33 16-31 32Z" fill="#668e81"/><path d="M48 222h47l-8 36H56Z" fill="#d4bfa6"/><path d="M46 223h51v8H46Z" fill="#ead8bf"/></g>
+            <rect x="105" y="225" width="243" height="36" rx="18" fill="#8caeaa" stroke="none"/>
+            <path d="M122 247h207" stroke="#668e8a" stroke-width="2" opacity=".5"/>
+            <path d="M232 223c-9-9-16-27-11-45 8-32 30-52 57-49 29 3 47 23 50 57 1 17-6 32-18 39Z" fill="#a7b8ca" stroke="none"/>
+            <path d="M273 136l-7-32 25 12 23-14 2 35c9 7 12 21 4 30-12 15-44 13-54-4-5-10-1-20 7-27Z" fill="#b9c9d6" stroke="none"/>
+            <path d="m273 126-3-14 12 7m23 1 7-9 1 17" fill="#d9bab3" stroke="none"/>
+            <path d="m276 146 5 3 5-3m11 0 5 3 5-3" stroke="#45586e" stroke-width="2.5"/>
+            <path d="m287 157 4 3 4-3m-4 3v4m-17-6-13-2m13 8-13 2m44-8 13-2m-13 8 13 2" stroke="#45586e" stroke-width="1.8"/>
+            <path d="M250 214c10 8 37 9 47-3 7-8 5-17-2-19" stroke="#7c94ae" stroke-width="13"/>
+            <path d="M153 224c-22-3-32-24-21-47 11-23 36-32 67-28 30 4 51 24 54 44 4 24-16 34-38 34Z" fill="#edb78f" stroke="none"/>
+            <path d="m143 170-11-28 27 9 24-12 3 29c9 10 10 23 1 33-14 14-43 10-51-6-5-10-2-18 7-25Z" fill="#f4caa5" stroke="none"/>
+            <path d="m141 160-5-12 13 6m25 1 7-9 1 15" fill="#d68f85" stroke="none"/>
+            <path d="m145 180 5 3 5-3m12 0 5 3 5-3" stroke="#70554a" stroke-width="2.5"/>
+            <path d="m157 189 4 3 4-3m-4 3v4m-19-7-12-3m12 9-13 1m50-7 13-3m-13 9 13 1" stroke="#70554a" stroke-width="1.8"/>
+            <path d="M193 216c19 7 43 3 47-8 4-10-4-17-16-17" stroke="#d99872" stroke-width="14"/>
+            <path d="m191 158 3 9m10-7 3 9m10-4 3 9" stroke="#d89973" stroke-width="4"/>
+            <g stroke="none"><ellipse cx="364" cy="248" rx="28" ry="8" fill="#111b2a" opacity=".15"/><path d="M340 230h47l-5 18h-37Z" fill="#dfab8f"/><ellipse cx="363.5" cy="230" rx="23.5" ry="5" fill="#f1c9ac"/><ellipse cx="363.5" cy="230" rx="16" ry="2.5" fill="#a37b67"/></g>
+            <path d="M216 87c-10-13-26 0-16 11l16 15 16-15c10-11-6-24-16-11Z" fill="#d9a08e" stroke="none" opacity=".85"/>
+          </svg>
+          <span class="scene-caption"><svg aria-hidden="true"><use href="#i-paw"/></svg>A home for healthy habits</span>
+        </div>
+      </div>
     </header>
-    <main>
+    <main id="main-content">
+      <section id="daily-overview" class="daily-overview" aria-label="Your home at a glance"></section>
       <section id="cats-panel" aria-labelledby="cats-heading">
         <div class="section-heading"><h2 id="cats-heading">Your cats</h2><div class="heading-actions"><button id="profiles-button" class="text-button" type="button" disabled><svg aria-hidden="true"><use href="#i-refresh"/></svg>Linked profiles</button><button id="add-cat-button" class="action add-cat" type="button"><svg aria-hidden="true"><use href="#i-plus"/></svg>Add cat</button></div></div>
         <div id="monitor-state-notice" class="monitor-state-notice" role="status"><p class="loading-text">Loading saved profiles and care reminders…</p></div>
         <div id="cat-profiles" class="cats"></div>
-        <p class="helper profiles-note" id="profiles-note" role="status">Dated measurements show changes over time. Food plans recalculate with saved data; review and apply feeder schedules in device controls.</p>
+        <p class="helper profiles-note" id="profiles-note" role="status">A little check-in goes a long way. Log a measurement to follow their changes over time.</p>
       </section>
       <div class="main-grid">
         <section class="panel" id="litter-panel" aria-labelledby="litter-heading">
-          <div class="panel-top"><div class="panel-title"><span class="section-icon"><svg aria-hidden="true"><use href="#i-box"/></svg></span><div><h2 id="litter-heading">Litter box</h2><p>AIRPET</p></div></div><span id="airpet-badge" class="badge loading" role="status">Checking cloud</span></div>
+          <div class="panel-top"><div class="panel-title"><span class="section-icon"><svg aria-hidden="true"><use href="#i-box"/></svg></span><div><h2 id="litter-heading">A fresh little space</h2><p>Litter box · AIRPET</p></div></div><span id="airpet-badge" class="badge loading" role="status">Checking cloud</span></div>
           <div id="airpet-summary" class="summary" aria-live="polite"><p class="summary-message">Checking the connection and available devices…</p></div>
           <div id="airpet-controls" class="control-section" hidden><div class="control-heading"><h3>Controls</h3><button id="airpet-connect-controls" class="text-button" type="button">Connect controls</button></div><div id="airpet-control-state" class="control-status" role="status"></div><div id="airpet-command-grid" class="control-grid"></div><div id="airpet-settings"></div></div>
           <div class="panel-actions"><button id="box-status-button" class="action" type="button" aria-expanded="false" aria-controls="box-status" disabled><svg aria-hidden="true"><use href="#i-activity"/></svg>Box status<svg class="chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button><button id="box-records-button" class="action" type="button" aria-expanded="false" aria-controls="box-records" disabled><svg aria-hidden="true"><use href="#i-clock"/></svg>Recent activity<svg class="chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button></div>
           <section id="box-status" class="detail" hidden></section><section id="box-records" class="detail" hidden></section>
         </section>
         <section class="panel" id="feeding-panel" aria-labelledby="feeding-heading">
-          <div class="panel-top"><div class="panel-title"><span class="section-icon food"><svg aria-hidden="true"><use href="#i-bowl"/></svg></span><div><h2 id="feeding-heading">Feeding</h2><p>PETLIBRO</p></div></div><span id="petlibro-badge" class="badge loading" role="status">Checking cloud</span></div>
+          <div class="panel-top"><div class="panel-title"><span class="section-icon food"><svg aria-hidden="true"><use href="#i-bowl"/></svg></span><div><h2 id="feeding-heading">What's on the menu</h2><p>Feeding · PETLIBRO</p></div></div><span id="petlibro-badge" class="badge loading" role="status">Checking cloud</span></div>
           <div id="petlibro-summary" class="summary feeding-summary" aria-live="polite"><p class="summary-message">Checking the connection and available feeders…</p></div>
           <div id="feeders" class="feeder-grid" hidden></div>
           <div class="reading-note"><svg aria-hidden="true"><use href="#i-info"/></svg><p>Food dispensed is the amount the feeder released. Eating visits describe detected activity; they do not establish how much food a cat ate.</p></div>
         </section>
       </div>
       <section class="care-section" id="care-panel" aria-labelledby="care-heading">
-        <div class="section-heading"><div><h2 id="care-heading">Care &amp; supplies</h2><p class="helper">Refills, cleaning, and reminders from your records.</p></div><button id="notification-settings-button" class="text-button" type="button"><svg aria-hidden="true"><use href="#i-bell"/></svg>Alerts</button></div>
+        <div class="section-heading"><div><h2 id="care-heading">A little upkeep</h2><p class="helper">Care, supplies &amp; the things that keep home happy.</p></div><button id="notification-settings-button" class="text-button" type="button"><svg aria-hidden="true"><use href="#i-bell"/></svg>Alerts</button></div>
         <div id="maintenance-cards" class="maintenance-grid"><p class="empty">Care forecasts will appear after saved data loads.</p></div>
         <div id="delivery-status" class="delivery-status" role="status"></div>
       </section>
     </main>
-    <footer class="page-foot"><p>Device controls refresh on request. Care readings can also refresh through your configured monitor. Device actions are sent only after you confirm them. Litter box visit records do not identify urine versus stool.</p><p><a href="/research.html">Research &amp; evidence library</a> · Research informed; not clinically validated or veterinary accredited.</p><span id="activity-timezone">Activity times use your selected timezone.</span></footer>
+    <footer class="page-foot"><div class="footer-brand"><svg aria-hidden="true"><use href="#i-paw"/></svg><span>Made for the little lives we love.</span></div><div class="footer-details"><p><a href="/research.html">Research &amp; evidence library</a> · Research informed; not clinically validated or veterinary accredited.</p><details><summary>About readings &amp; device controls</summary><p>Device controls refresh on request. Care readings can also refresh through your configured monitor. Device actions are sent only after you confirm them. Litter box visit records do not identify urine versus stool.</p></details><span id="activity-timezone">Activity times use your selected timezone.</span></div></footer>
   </div>
   <nav class="dock" aria-label="Dashboard sections">
     <a href="#overview" aria-current="location"><svg aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
@@ -254,7 +294,7 @@
       if(target.dataset.signature===signature){devices.forEach((d,i)=>{const p=$('feeder-online-'+i);if(p)p.textContent=onlineText(d.online);});target.hidden=!devices.length;return;}
       target.dataset.signature=signature;target.replaceChildren();target.hidden=!devices.length;
       devices.forEach((device,i)=>{
-        const index=Number.isInteger(device.index)?device.index:i;const card=el('article','feeder-card');const top=el('div','feeder-top');top.append(el('h3','',scalar(device.name,'Feeder '+(i+1))));const report=el('p','feeder-device',onlineText(device.online));report.id='feeder-online-'+i;top.append(report);card.append(top);
+        const index=Number.isInteger(device.index)?device.index:i;const card=el('article','feeder-card');const top=el('div','feeder-top');const identity=el('div','feeder-identity'),mark=el('span','feeder-mark');mark.append(icon('bowl'));identity.append(mark,el('h3','',scalar(device.name,'Feeder '+(i+1))));top.append(identity);const report=el('p','feeder-device',onlineText(device.online));report.id='feeder-online-'+i;top.append(report);card.append(top);
         const actions=el('div','feeder-actions');
         for(const [view,label,iconName] of [['plans','Schedule','calendar'],['history','Recent activity','clock']]){
           const button=el('button','action');button.type='button';button.append(icon(iconName),document.createTextNode(label),icon('chevron','chevron'));button.setAttribute('aria-expanded','false');const panel=el('section','detail');panel.id='feeder-'+i+'-'+view;panel.hidden=true;button.setAttribute('aria-controls',panel.id);actions.append(button);setupDetail(button,panel,label,body=>view==='plans'?loadPlans(index,body):loadFeederHistory(index,body));card.append(panel);
@@ -279,11 +319,11 @@
       if(!ok||data.authenticated!==true||data.error)throw new Error(errorMessage(data,'PETLIBRO'));
       body.replaceChildren();const plans=list(data.plans);
       if(!plans.length)body.append(el('p','empty','No feeding schedules were returned.'));
-      plans.forEach((plan,i)=>{const row=el('div','list-item');const main=el('div','list-main');const title=el('div','list-title'),stamp=first(plan,['executionTime','time']);if(dateOf(stamp))title.append(timeElement(stamp));else title.textContent=scheduleTime({...plan,timezone:plan.timezone||data.timezone});main.append(title);const bits=[enabledText(plan.enabled)];if(finite(plan.portions))bits.push(plan.portions+' '+(Number(plan.portions)===1?'portion':'portions'));const days=Array.isArray(plan.repeatDayNames)?plan.repeatDayNames.filter(x=>typeof x==='string'):[];bits.push(repeatsEveryDay(plan)?'Every day':days.length?days.join(', '):'Repeat days not reported');main.append(el('div','list-sub',bits.join(' · ')));row.append(main);body.append(row);});
+      plans.forEach((plan,i)=>{const row=el('div','list-item schedule-row');const main=el('div','list-main');const title=el('div','list-title'),stamp=first(plan,['executionTime','time']);if(dateOf(stamp))title.append(timeElement(stamp));else title.textContent=scheduleTime({...plan,timezone:plan.timezone||data.timezone});main.append(title);const bits=[enabledText(plan.enabled)];const days=Array.isArray(plan.repeatDayNames)?plan.repeatDayNames.filter(x=>typeof x==='string'):[];bits.push(repeatsEveryDay(plan)?'Every day':days.length?days.join(', '):'Repeat days not reported');main.append(el('div','list-sub',bits.join(' · ')));row.append(main);if(finite(plan.portions))row.append(el('span','portion-chip',plan.portions+' '+(Number(plan.portions)===1?'portion':'portions')));body.append(row);});
       const enabledPlans=plans.filter(plan=>bool(plan.enabled)===true);
       if(bool(data.status?.feedingPlanEnabled)===true&&enabledPlans.length&&plans.every(plan=>bool(plan.enabled)!==null)&&enabledPlans.every(plan=>repeatsEveryDay(plan)&&finite(plan.portions)&&Number(plan.portions)>=0)){
         const total=enabledPlans.reduce((sum,plan)=>sum+Number(plan.portions),0);
-        if(Number.isFinite(total)){const note=el('p','notice');note.append(document.createTextNode('Scheduled total: '),el('strong','',total.toLocaleString('en-US',{maximumFractionDigits:10})+' '+(total===1?'portion':'portions')+' per day'));body.append(note);}
+        if(Number.isFinite(total)){const note=el('p','notice schedule-total');note.append(document.createTextNode('Scheduled total: '),el('strong','',total.toLocaleString('en-US',{maximumFractionDigits:10})+' '+(total===1?'portion':'portions')+' per day'));body.append(note);}
       }
       if(data.status){const enabled=bool(data.status.feedingPlanEnabled);if(enabled!==null)addNote(body,'Feeder schedule switch: '+(enabled?'enabled':'disabled')+'.');}
       const zones=Array.isArray(data.timezones)?data.timezones:[];
@@ -338,12 +378,12 @@
     }
     function actionControlKind(action) { return ['add_cleaning_schedule','update_cleaning_schedule','delete_cleaning_schedule'].includes(action.id)?'schedule':action.kind||'settings'; }
     function renderAirpetControls(catalog) {
-      const grid=$('airpet-command-grid'),settings=$('airpet-settings');grid.replaceChildren();settings.replaceChildren();
+      const grid=$('airpet-command-grid'),settings=$('airpet-settings'),openedSettings=new Set(Array.from(settings.querySelectorAll('details[open]')).map(item=>item.dataset.group));grid.replaceChildren();settings.replaceChildren();
       const live=catalog.state?.verified===true&&Boolean(dateOf(catalog.state?.receivedAt));
       const commands=catalog.actions.filter(a=>a.kind==='command');
       for(const action of commands){const button=el('button','control-tile'+(action.id==='clean'?' primary':action.id==='pause'?' stop':''));button.type='button';button.append(icon(controlIcon[action.id]||'activity'),el('span','',scalar(action.label,action.id)));button.dataset.capabilityEnabled=String(action.enabled!==false&&live);button.disabled=action.enabled===false||!live;button.title=action.unavailableReason||action.disabledReason||'';button.addEventListener('click',()=>openActionSheet('airpet',0,catalog,action));grid.append(button);}
       grid.hidden=!commands.length;
-      for(const [kind,title] of [['schedule','Cleaning schedule'],['settings','Device settings']]){const actions=catalog.actions.filter(a=>actionControlKind(a)===kind);if(!actions.length)continue;const heading=el('h3','',title);heading.style.cssText='font-size:13px;margin:20px 3px 8px;color:var(--muted)';settings.append(heading);if(kind==='schedule'){const clock=el('p','helper',scheduleClockLabel('airpet',0,catalog));clock.style.margin='0 3px 8px';settings.append(clock);}const group=el('div','settings-group');group.style.marginTop='0';for(const action of actions)group.append(controlRow(action,catalog,'airpet',0));settings.append(group);}
+      for(const [kind,title] of [['schedule','Cleaning schedule'],['settings','Device settings']]){const actions=catalog.actions.filter(a=>actionControlKind(a)===kind);if(!actions.length)continue;const disclosure=el('details','device-settings-disclosure');disclosure.dataset.group=kind;disclosure.open=openedSettings.has(kind);const heading=el('summary');heading.append(icon(kind==='schedule'?'calendar':'settings'),el('span','',title),icon('chevron','chevron'));disclosure.append(heading);if(kind==='schedule'){const clock=el('p','helper',scheduleClockLabel('airpet',0,catalog));disclosure.append(clock);}const group=el('div','settings-group');for(const action of actions)group.append(controlRow(action,catalog,'airpet',0));disclosure.append(group);settings.append(disclosure);}
       settings.hidden=!settings.childElementCount;
       const liveError=typeof catalog.liveStateError==='string'&&catalog.liveStateError;
       $('airpet-connect-controls').textContent=liveError?'Retry live state':live?'Refresh live state':'Connect controls';
@@ -477,3 +517,4 @@
   <script type="module" src="/catmonitor.js"></script>
 </body>
 </html>
+
