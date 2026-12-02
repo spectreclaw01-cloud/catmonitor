@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="CatMonitor">
+  <meta name="theme-color" id="theme-color" content="#000000">
+  <meta name="referrer" content="no-referrer">
+  <title>CatMonitor · Food/Poop Weight Control</title>
+  <script>
+    (()=>{let choice='night';try{const saved=localStorage.getItem('catmonitor.theme');if(['light','night','system'].includes(saved))choice=saved;}catch{}const theme=choice==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'night':'light'):choice;document.documentElement.dataset.theme=theme;document.documentElement.dataset.themeChoice=choice;document.documentElement.style.colorScheme=theme==='night'?'dark':'light';document.documentElement.style.backgroundColor=theme==='night'?'#000000':'#f2f2f7';})();
+  </script>
+  <style>
+    :root{color-scheme:light dark;--bg:#f2f2f7;--paper:#fff;--ink:#1c1c1e;--muted:#6e6e76;--line:#e5e5ea;--green:#248a3d;--green-soft:#e8f5ec;--orange:#b76510;--orange-soft:#fff2df;--blue:#007aff;--blue-soft:#eaf3ff;--red:#c9342b;--red-soft:#fff0ee;--purple:#7856c9;--purple-soft:#f1ecfb;--surface:#f6f6f9;--glass:#ffffffd9;--shadow:0 2px 3px #16162602,0 12px 36px #16162604;--radius:26px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.2px}button,input,select,textarea{font:inherit}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button{cursor:pointer;touch-action:manipulation}button:disabled{cursor:default;opacity:.44}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #007aff70;outline-offset:4px}button{transition:background .16s,transform .16s,box-shadow .16s}button:active:not(:disabled){transform:scale(.975)}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}h1,h2,h3,h4,p{margin:0}h1{font-size:clamp(38px,5.3vw,56px);font-weight:740;line-height:1.05;letter-spacing:-2.3px}h2{font-size:22px;letter-spacing:-.7px;font-weight:700}h3{font-size:17px;letter-spacing:-.4px}h4{font-size:14px}small{font-size:12px}[hidden]{display:none!important}
+    .wrap{max-width:1160px;margin:auto;padding:30px 34px 138px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:45px}.brand{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;letter-spacing:-.3px}.brand-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#61b5ff,#007aff);box-shadow:inset 0 1px 1px #ffffff70,0 4px 10px #007aff25;color:white}.brand-icon svg{width:23px;height:23px}.privacy{display:flex;align-items:center;gap:6px;color:var(--muted);background:var(--paper);border:1px solid #ffffff90;border-radius:99px;padding:7px 11px;font-size:11px;font-weight:550;box-shadow:0 2px 7px #00000002}.privacy svg{width:13px;height:13px}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:32px}.hero-kicker{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:12px;font-weight:650;margin-bottom:11px;letter-spacing:.015em}.hero-kicker span+span:before{content:"·";margin-right:8px}.hero p{margin-top:13px;color:var(--muted);font-size:15px}.refresh{display:flex;align-items:center;justify-content:center;gap:9px;min-height:45px;border:0;border-radius:15px;padding:11px 16px;background:var(--blue);color:#fff;font-size:13px;font-weight:650;white-space:nowrap;box-shadow:0 5px 13px #007aff17}.refresh:hover:not(:disabled){background:#0068dc;box-shadow:0 7px 18px #007aff22}.refresh svg{width:17px;height:17px}.refresh[aria-busy=true] svg{animation:spin 1.4s linear infinite}
+    .section-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:12px;padding:0 3px}.section-heading h2{font-size:18px;letter-spacing:-.45px}.text-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;border:0;background:transparent;color:var(--blue);padding:6px 2px;font-size:12px;font-weight:600}.text-button:hover:not(:disabled){opacity:.75}.text-button svg{width:14px;height:14px}.cats{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cat-card{display:flex;align-items:flex-start;gap:20px;min-width:0;background:var(--paper);border:1px solid #ffffffc0;border-radius:var(--radius);box-shadow:var(--shadow);padding:25px}.cat-avatar{width:75px;height:75px;display:grid;place-items:center;flex-shrink:0;border-radius:23px;color:var(--orange);background:linear-gradient(140deg,#fff1d7,#ffead5);box-shadow:inset 0 1px 1px #ffffffc0}.cat-avatar.alternate{color:#487db5;background:linear-gradient(140deg,#eaf4ff,#e9edff)}.cat-avatar svg{width:45px;height:45px;stroke-width:1.35}.cat-copy{min-width:0}.cat-card h3{font-size:25px;font-weight:720;line-height:1.1;letter-spacing:-.8px;margin:1px 0}.cat-detail{display:grid;gap:5px;margin-top:11px;font-size:11px;color:var(--muted)}.cat-detail strong{font-weight:570;color:var(--ink)}.cat-detail [id$="-weight"] strong{font-size:13px;font-weight:650;letter-spacing:-.2px}.helper{font-size:12px;color:var(--muted)}.profiles-note{min-height:20px;margin:12px 4px 28px;font-size:11px}.main-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:20px}.panel{background:var(--paper);border:1px solid #ffffffb0;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;scroll-margin-top:20px}.panel-top{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:23px 24px 19px}.panel-title{display:flex;align-items:center;gap:12px}.panel-title h2{font-size:21px;letter-spacing:-.6px}.panel-title p{font-size:11px;color:var(--muted);margin-top:1px}.section-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;background:var(--purple-soft);color:var(--purple)}.section-icon.food{background:var(--orange-soft);color:var(--orange)}.section-icon svg{width:23px;height:23px}.badge{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;border-radius:99px;padding:5px 8px;font-size:10px;font-weight:650;background:var(--surface);color:var(--muted);letter-spacing:-.1px}.badge:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}.badge.connected{background:var(--green-soft);color:var(--green)}.badge.error{background:var(--red-soft);color:var(--red)}.badge.loading{background:var(--blue-soft);color:var(--blue)}.badge.loading:before{animation:pulse 1s ease-in-out infinite}.summary{padding:0 24px 20px}.summary-message{font-size:13px;color:var(--muted)}.summary-message.error{color:var(--red)}.device-list{display:grid;gap:9px}.device{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 15px;border-radius:15px;background:var(--surface)}.device-name{font-size:13px;font-weight:650;overflow-wrap:anywhere}.device-meta{font-size:11px;color:var(--muted);margin-top:3px}.device-report{flex-shrink:0;max-width:40%;text-align:right;font-size:11px;color:var(--muted)}.device-report.online{color:var(--green)}.device-report.offline{color:var(--orange)}.summary-check{font-size:10px;color:var(--muted);margin-top:11px}.panel-actions{display:flex;flex-wrap:wrap;gap:8px;padding:15px 24px;border-top:1px solid var(--line);background:var(--paper)}.action{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;border:0;border-radius:12px;padding:10px 13px;background:var(--surface);color:var(--blue);font-size:12px;font-weight:600}.action:hover:not(:disabled){background:var(--blue-soft)}.action[aria-expanded=true]{background:var(--blue-soft)}.action svg{width:15px;height:15px}.action .chevron{width:11px;height:11px;margin-left:2px;transition:transform .2s}.action[aria-expanded=true] .chevron{transform:rotate(180deg)}.detail{padding:20px 24px;border-top:1px solid var(--line)}.detail-head{display:flex;justify-content:space-between;align-items:baseline;gap:15px;margin-bottom:13px}.detail-head h3{font-size:14px;font-weight:650}.detail-body{font-size:13px}.empty{padding:16px;border-radius:14px;background:var(--surface);color:var(--muted);font-size:12px}.notice{padding:12px 14px;border-radius:12px;background:var(--surface);color:var(--muted);font-size:11px;margin-top:13px}.notice.warning{background:var(--orange-soft);color:var(--orange)}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.metric{margin:0;padding:13px 12px;border-radius:14px;background:var(--surface)}.metric dt{font-size:10px;line-height:1.4;color:var(--muted)}.metric dd{margin:7px 0 0;font-size:21px;font-weight:650;line-height:1.2;letter-spacing:-.5px;overflow-wrap:anywhere}.metric dd.small{font-size:13px;letter-spacing:-.2px}.data-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.list-item{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:14px 0;border-top:1px solid var(--line)}.list-item:first-child{padding-top:0;border-top:0}.list-main{min-width:0}.list-title{font-weight:600;color:var(--ink);font-size:12px}.list-sub{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.55}.list-end{max-width:38%;flex-shrink:0;text-align:right;font-size:10px;color:var(--muted);line-height:1.5}.event-tag{display:inline-flex;align-items:center;margin-right:7px;padding:3px 7px;border-radius:7px;background:var(--green-soft);color:var(--green);font-size:10px;font-weight:650}.event-tag.food{background:var(--orange-soft);color:var(--orange)}.feeder-grid{display:grid;grid-template-columns:1fr;gap:14px;padding:0 24px 20px}.feeder-card{align-self:start;overflow:hidden;border:1px solid var(--line);border-radius:19px}.feeder-top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 17px 13px}.feeder-top h3{font-size:16px;font-weight:650;overflow-wrap:anywhere}.feeder-device{color:var(--green);font-size:11px;text-align:right}.feeder-actions{display:flex;flex-wrap:wrap;gap:7px;padding:0 17px 16px}.feeder-actions .action{min-height:38px;flex:1;padding:8px 10px;font-size:11px}.feeder-card .detail{padding:17px}.feeder-card .detail-head{align-items:flex-start}.feeder-card .metrics{grid-template-columns:1fr 1fr}.feeder-card .metric dd{font-size:19px}.feeder-card .list-item{display:block}.feeder-card .list-end{max-width:100%;text-align:left;margin-top:5px}.feeding-summary{padding-bottom:16px}.reading-note{display:flex;gap:9px;margin:0 24px 22px;padding:12px 14px;border-radius:13px;background:var(--surface);color:var(--muted);font-size:11px;line-height:1.55}.reading-note svg{width:15px;height:15px;margin-top:2px}.page-foot{display:flex;justify-content:space-between;gap:22px;padding:24px 4px 0;color:var(--muted);font-size:10px;line-height:1.6}.page-foot p{max-width:700px}.page-foot span{white-space:nowrap}.load-more{margin-top:14px}.error-box{padding:14px 16px;border-radius:13px;background:var(--red-soft);color:var(--red);font-size:12px}.loading-text{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted)}.loading-text:before{content:"";width:13px;height:13px;border:2px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:spin 1s linear infinite}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.no-script{margin:20px;padding:20px;border-radius:18px;background:var(--paper)}.extra-cats{margin-top:8px}
+    .dock{position:fixed;z-index:20;left:50%;bottom:max(19px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:5px;width:min(430px,calc(100% - 34px));padding:7px;border:1px solid #ffffffaa;border-radius:27px;background:var(--glass);box-shadow:0 12px 45px #16162615,0 2px 6px #16162608;backdrop-filter:blur(24px) saturate(1.7);-webkit-backdrop-filter:blur(24px) saturate(1.7)}.dock a{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:53px;border-radius:21px;color:var(--muted);text-decoration:none;font-size:10px;font-weight:600;transition:background .2s,color .2s}.dock a svg{width:22px;height:22px;stroke-width:1.8}.dock a[aria-current]{background:var(--blue-soft);color:var(--blue)}.control-section{padding:0 24px 22px}.control-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}.control-heading h3{font-size:13px;font-weight:650;color:var(--muted)}.control-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.control-tile{display:flex;align-items:flex-start;flex-direction:column;text-align:left;gap:13px;min-height:95px;padding:15px;border:0;border-radius:18px;background:var(--blue-soft);color:var(--blue);font-size:13px;font-weight:650}.control-tile svg{width:23px;height:23px}.control-tile span{color:var(--ink)}.control-tile small{font-size:10px;font-weight:500;color:var(--muted);margin-top:-9px}.control-tile.primary{color:#fff;background:var(--blue)}.control-tile.primary span,.control-tile.primary small{color:#fff}.control-tile.stop{color:var(--red);background:var(--red-soft)}.control-tile:hover:not(:disabled){box-shadow:inset 0 0 0 1px #007aff30}.control-status{font-size:11px;color:var(--muted);margin:10px 2px 0}.control-row{display:flex;align-items:center;gap:12px;min-height:52px;padding:13px 15px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;color:var(--ink);width:100%;font-size:13px}.control-row:last-child{border-bottom:0}.control-row>svg:first-child{color:var(--blue);width:19px;height:19px}.control-row .row-copy{flex:1;min-width:0}.control-row .row-copy small{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:3px}.control-row>.chevron{width:14px;height:14px;color:var(--muted);transform:rotate(-90deg)}.settings-group{background:var(--surface);border-radius:16px;overflow:hidden;margin-top:12px}
+    .sheet{position:fixed;inset:auto 0 22px;margin:auto;width:min(520px,calc(100% - 36px));max-height:calc(100dvh - 55px);padding:0;border:1px solid #ffffff70;border-radius:30px;background:var(--paper);color:var(--ink);box-shadow:0 25px 110px #00000038;overflow:auto;overscroll-behavior:contain}.sheet::backdrop{background:#14182738;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}.sheet-grabber{width:36px;height:5px;border-radius:3px;background:var(--line);margin:11px auto 0}.sheet-header{position:sticky;top:0;z-index:1;background:var(--paper);display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:20px 24px 17px}.sheet-header h2{font-size:25px;line-height:1.15;letter-spacing:-.8px}.sheet-header p{font-size:12px;color:var(--muted);margin-top:7px}.sheet-close{display:grid;place-items:center;flex-shrink:0;width:31px;height:31px;border:0;border-radius:50%;background:var(--surface);color:var(--muted)}.sheet-close svg{width:16px;height:16px;stroke-width:2.5}.sheet-body{padding:0 24px 24px}.sheet-description{color:var(--muted);font-size:13px;margin-bottom:18px}.field{display:block;padding:15px 0;border-bottom:1px solid var(--line)}.field:last-child{border-bottom:0}.field-title{display:block;font-size:13px;font-weight:600;margin-bottom:9px}.field-help{display:block;font-size:11px;color:var(--muted);margin-top:7px}.field input:not([type=checkbox]),.field select{width:100%;min-height:46px;background:var(--surface);border:1px solid transparent;border-radius:11px;padding:11px 12px;color:var(--ink);font-size:16px}.field input:focus,.field select:focus{border-color:var(--blue)}.field input[type=time]{font-variant-numeric:tabular-nums}.field-inline{display:flex;align-items:center;justify-content:space-between;gap:18px}.field-inline .field-title{margin:0}.switch{position:relative;display:inline-flex;flex-shrink:0;width:51px;height:31px;vertical-align:middle}.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.switch-track{width:51px;height:31px;border-radius:20px;background:#e3e3e8;transition:background .2s;pointer-events:none}.switch-track:after{content:"";position:absolute;width:27px;height:27px;top:2px;left:2px;border-radius:50%;background:#fff;box-shadow:0 2px 4px #00000020;transition:transform .2s}.switch input:indeterminate+.switch-track:after{content:'–';display:grid;place-items:center;color:#777;transform:translateX(10px)}.switch input:checked+.switch-track{background:#34c759}.switch input:checked+.switch-track:after{transform:translateX(20px)}.switch input:focus-visible+.switch-track{outline:3px solid #007aff70;outline-offset:4px}.sheet-footer{display:flex;flex-direction:column;gap:9px;margin-top:22px}.sheet-submit{width:100%;min-height:49px;background:var(--blue);color:#fff;border:0;border-radius:14px;font-size:15px;font-weight:650}.sheet-submit.destructive{background:var(--red)}.sheet-cancel{width:100%;min-height:43px;background:transparent;color:var(--blue);border:0;border-radius:12px;font-size:14px;font-weight:550}.sheet-feedback{margin-top:14px;font-size:12px;line-height:1.5;padding:12px 14px;border-radius:12px;background:var(--surface);color:var(--muted)}.sheet-feedback.error{color:var(--red);background:var(--red-soft)}.sheet-feedback.success{color:var(--green);background:var(--green-soft)}.confirmation{padding:13px 15px;background:var(--surface);border-radius:14px;margin-top:16px;color:var(--muted);font-size:12px}.confirmation strong{display:block;color:var(--ink);font-size:13px;margin-bottom:3px}.weekday-picker{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.weekday-picker label{display:grid;place-items:center;position:relative;min-height:38px;border-radius:10px;color:var(--muted);background:var(--surface);font-size:11px;font-weight:650}.weekday-picker input{position:absolute;opacity:0}.weekday-picker label:has(input:checked){background:var(--blue);color:#fff}.weekday-picker label:has(input:focus-visible){outline:3px solid #007aff70;outline-offset:3px}.toast{position:fixed;z-index:40;bottom:108px;left:50%;transform:translateX(-50%);width:max-content;max-width:min(500px,calc(100% - 40px));padding:13px 19px;border:1px solid var(--line);border-radius:18px;background:var(--glass);color:var(--ink);backdrop-filter:blur(18px);box-shadow:0 7px 30px #00000014;font-size:12px;text-align:center}
+    @keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{opacity:.35}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}@media(max-width:900px){.main-grid{grid-template-columns:1fr}.feeder-grid{grid-template-columns:1fr 1fr}.hero{margin-bottom:28px}.wrap{max-width:780px}.cat-card{padding:21px;gap:15px}.cat-avatar{width:60px;height:60px;border-radius:20px}.cat-avatar svg{width:38px;height:38px}.cat-card h3{font-size:24px}.control-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.control-tile{min-height:108px}.panel-top>.badge{font-size:11px}}@media(max-width:600px){html{scroll-padding-top:16px}.wrap{padding:23px 18px 130px}.topbar{margin-bottom:33px}.brand{font-size:14px}.brand-icon{width:35px;height:35px;border-radius:12px}.privacy{font-size:10px;padding:6px 10px}.hero{align-items:flex-end;gap:14px;margin-bottom:26px}.hero h1{font-size:38px;letter-spacing:-1.6px}.hero p{font-size:12px;line-height:1.5;max-width:260px;margin-top:11px}.hero-kicker{font-size:10px;margin-bottom:10px}.refresh{width:43px;min-height:43px;border-radius:50%;padding:0;margin-bottom:2px;flex-shrink:0}.refresh span{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden}.refresh svg{width:19px;height:19px}.cats{grid-template-columns:1fr;gap:12px}.cat-card{padding:21px;gap:18px;border-radius:22px}.cat-avatar{width:61px;height:61px;border-radius:20px}.cat-card h3{font-size:25px}.cat-detail{font-size:11px;gap:4px;margin-top:9px}.profiles-note{font-size:10px;margin-bottom:23px}.section-heading h2{font-size:17px}.text-button{font-size:11px}.panel{border-radius:23px}.panel-top{padding:21px 20px 17px;gap:8px}.panel-title{gap:10px}.panel-title h2{font-size:20px}.section-icon{width:39px;height:39px;border-radius:13px}.section-icon svg{width:22px;height:22px}.panel-top>.badge{font-size:9px;gap:4px;padding:5px 7px}.summary{padding:0 20px 19px}.device{padding:13px}.device-name{font-size:12px}.device-report{font-size:10px}.panel-actions{padding:14px 20px;gap:8px}.action{font-size:11px;min-height:41px;padding:10px 12px}.detail{padding:20px}.metrics{gap:8px}.metric{padding:12px 10px}.metric dd{font-size:20px}.metric dd.small{font-size:12px}.metric dt{font-size:9px}.feeder-grid{padding:0 20px 20px;grid-template-columns:1fr;gap:13px}.feeder-top{padding:17px 16px 13px}.feeder-actions{padding:0 16px 16px}.reading-note{margin:0 20px 20px;font-size:10px}.page-foot{flex-direction:column;gap:10px;padding-top:21px;font-size:10px}.list-title{font-size:12px}.list-end{max-width:34%;font-size:10px}.list-sub{font-size:10px}.notice{font-size:10px}.control-section{padding:0 20px 20px}.control-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.control-tile{min-height:94px;padding:14px}.sheet{inset:auto 0 0;width:100%;max-height:91dvh;border-radius:28px 28px 0 0;border:0;padding-bottom:env(safe-area-inset-bottom)}.sheet-header{padding:19px 22px 17px}.sheet-body{padding:0 22px 23px}.sheet-header h2{font-size:25px}.dock{bottom:max(15px,env(safe-area-inset-bottom));width:calc(100% - 36px);max-width:410px;padding:6px;border-radius:25px}.dock a{min-height:51px;border-radius:20px}.toast{bottom:102px}.data-grid{grid-template-columns:1fr}}
+  </style>
+  <link rel="stylesheet" href="/catmonitor.css">
+</head>
+<body>
+  <svg aria-hidden="true" style="display:none"><defs>
+    <symbol id="i-paw" viewBox="0 0 24 24"><path d="M7.1 15.7c1.4-1.2 1.7-4.3 4.9-4.3s3.5 3.1 4.9 4.3c2.7 2.3.9 5-1.2 4.2-2.7-1.1-4.7-1.1-7.4 0-2.1.8-3.9-1.9-1.2-4.2Z"/><ellipse cx="4.9" cy="9.3" rx="1.8" ry="2.5" transform="rotate(-22 4.9 9.3)"/><ellipse cx="9.4" cy="5.4" rx="1.7" ry="2.6"/><ellipse cx="14.6" cy="5.4" rx="1.7" ry="2.6"/><ellipse cx="19.1" cy="9.3" rx="1.8" ry="2.5" transform="rotate(22 19.1 9.3)"/></symbol>
+    <symbol id="i-cat" viewBox="0 0 48 48"><path d="M11 21 10 8l12 8a24 24 0 0 1 5 0l11-8-1 14c3 4 4 8 2 12-3 7-24 7-28 0-2-4-2-9 0-13Z"/><path d="M18 25v2m12-2v2m-9 4 3 2 3-2m-3 2v3m-19-8 9 2m-9 5 9-2m29-5-9 2m9 5-9-2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 6.3a8 8 0 0 1 13.3 4M4.6 13.7a8 8 0 0 0 13.3 4"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M4 10a8 8 0 0 1 16 0v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3Z"/><path d="M8 21v-7a4 4 0 0 1 8 0v7m-12-4h4m8 0h4"/></symbol>
+    <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M4 10h16l2 9H2l2-9Zm4-4V3m4 3V2m4 4V3M3 16h18"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h2m4 0h2m-8 3h2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-clean" viewBox="0 0 24 24"><path d="m14 3-4 8m-3-1 9 4-3 7H3l4-11Zm0 4 6 3M7 17l-1 4m5-3-1 3m7-16 1 2 2 1-2 1-1 2-1-2-2-1 2-1Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16" stroke-width="4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8Z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/></symbol>
+    <symbol id="i-level" viewBox="0 0 24 24"><path d="M3 15h18M5 19h14M7 11h10M12 3v5m-3-3 3 3 3-3"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="currentColor" stroke="none"/><circle cx="15" cy="17" r="3" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M5 17h14l-2-4V8a5 5 0 0 0-10 0v5l-2 4Zm5 4h4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V3h8v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+  </defs></svg>
+  <div class="wrap" id="overview">
+    <header>
+      <div class="topbar"><div class="brand"><span class="brand-icon"><svg aria-hidden="true"><use href="#i-paw"/></svg></span>CatMonitor</div><div class="topbar-tools"><div class="theme-switch" role="group" aria-label="Appearance"><button type="button" data-theme-choice="light">Light</button><button type="button" data-theme-choice="night" aria-pressed="true">Night</button><button type="button" data-theme-choice="system">System</button></div><button id="monitor-settings-button" class="icon-button" type="button" aria-label="CatMonitor settings"><svg aria-hidden="true"><use href="#i-settings"/></svg></button></div></div>
+      <div class="hero"><div><div class="hero-kicker"><span id="home-date">Your home</span><span id="home-availability">Checking devices</span></div><h1>CatMonitor</h1><p class="product-subtitle">Food/Poop Weight Control</p></div><button id="refresh" class="refresh" type="button"><svg aria-hidden="true"><use href="#i-refresh"/></svg><span>Refresh overview</span></button></div>
+    </header>
+    <main>
+      <section id="cats-panel" aria-labelledby="cats-heading">
+        <div class="section-heading"><h2 id="cats-heading">Your cats</h2><div class="heading-actions"><button id="profiles-button" class="text-button" type="button" disabled><svg aria-hidden="true"><use href="#i-refresh"/></svg>Linked profiles</button><button id="add-cat-button" class="action add-cat" type="button"><svg aria-hidden="true"><use href="#i-plus"/></svg>Add cat</button></div></div>
+        <div id="monitor-state-notice" class="monitor-state-notice" role="status"><p class="loading-text">Loading saved profiles and care reminders…</p></div>
+        <div id="cat-profiles" class="cats"></div>
+        <p class="helper profiles-note" id="profiles-note" role="status">Owner measurements and live device profiles are kept distinct.</p>
+      </section>
+      <div class="main-grid">
+        <section class="panel" id="litter-panel" aria-labelledby="litter-heading">
+          <div class="panel-top"><div class="panel-title"><span class="section-icon"><svg aria-hidden="true"><use href="#i-box"/></svg></span><div><h2 id="litter-heading">Litter box</h2><p>AIRPET</p></div></div><span id="airpet-badge" class="badge loading" role="status">Checking cloud</span></div>
+          <div id="airpet-summary" class="summary" aria-live="polite"><p class="summary-message">Checking the connection and available devices…</p></div>
+          <div id="airpet-controls" class="control-section" hidden><div class="control-heading"><h3>Controls</h3><button id="airpet-connect-controls" class="text-button" type="button">Connect controls</button></div><div id="airpet-control-state" class="control-status" role="status"></div><div id="airpet-command-grid" class="control-grid"></div><div id="airpet-settings"></div></div>
+          <div class="panel-actions"><button id="box-status-button" class="action" type="button" aria-expanded="false" aria-controls="box-status" disabled><svg aria-hidden="true"><use href="#i-activity"/></svg>Box status<svg class="chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button><button id="box-records-button" class="action" type="button" aria-expanded="false" aria-controls="box-records" disabled><svg aria-hidden="true"><use href="#i-clock"/></svg>Recent activity<svg class="chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button></div>
+          <section id="box-status" class="detail" hidden></section><section id="box-records" class="detail" hidden></section>
+        </section>
+        <section class="panel" id="feeding-panel" aria-labelledby="feeding-heading">
+          <div class="panel-top"><div class="panel-title"><span class="section-icon food"><svg aria-hidden="true"><use href="#i-bowl"/></svg></span><div><h2 id="feeding-heading">Feeding</h2><p>PETLIBRO</p></div></div><span id="petlibro-badge" class="badge loading" role="status">Checking cloud</span></div>
+          <div id="petlibro-summary" class="summary feeding-summary" aria-live="polite"><p class="summary-message">Checking the connection and available feeders…</p></div>
+          <div id="feeders" class="feeder-grid" hidden></div>
+          <div class="reading-note"><svg aria-hidden="true"><use href="#i-info"/></svg><p>Food dispensed is the amount the feeder released. Eating visits describe detected activity; they do not establish how much food a cat ate.</p></div>
+        </section>
+      </div>
+      <section class="care-section" id="care-panel" aria-labelledby="care-heading">
+        <div class="section-heading"><div><h2 id="care-heading">Care &amp; supplies</h2><p class="helper">Refills, cleaning, and reminders from your records.</p></div><button id="notification-settings-button" class="text-button" type="button"><svg aria-hidden="true"><use href="#i-bell"/></svg>Alerts</button></div>
+        <div id="maintenance-cards" class="maintenance-grid"><p class="empty">Care forecasts will appear after saved data loads.</p></div>
+        <div id="delivery-status" class="delivery-status" role="status"></div>
+      </section>
+    </main>
+    <footer class="page-foot"><p>Device controls refresh on request. Care readings can also refresh through your configured monitor. Device actions are sent only after you confirm them. Litter box visit records do not identify urine versus stool.</p><span id="activity-timezone">Activity times use your selected timezone.</span></footer>
+  </div>
+  <nav class="dock" aria-label="Dashboard sections">
+    <a href="#overview" aria-current="location"><svg aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
+    <a href="#cats-panel"><svg aria-hidden="true"><use href="#i-cat"/></svg><span>Cats</span></a>
+    <a href="#litter-panel"><svg aria-hidden="true"><use href="#i-box"/></svg><span>Litter box</span></a>
+    <a href="#feeding-panel"><svg aria-hidden="true"><use href="#i-bowl"/></svg><span>Food</span></a>
+    <a href="#care-panel"><svg aria-hidden="true"><use href="#i-bell"/></svg><span>Care</span></a>
+  </nav>
+  <dialog id="control-sheet" class="sheet" aria-labelledby="sheet-title"><div class="sheet-grabber" aria-hidden="true"></div><div class="sheet-header"><div><h2 id="sheet-title"></h2><p id="sheet-subtitle"></p></div><button id="sheet-close" class="sheet-close" type="button" aria-label="Close controls"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div><div id="sheet-body" class="sheet-body"></div></dialog>
+  <dialog id="monitor-sheet" class="sheet monitor-sheet" aria-labelledby="monitor-sheet-title"><div class="sheet-grabber" aria-hidden="true"></div><div class="sheet-header"><div><h2 id="monitor-sheet-title"></h2><p id="monitor-sheet-subtitle"></p></div><button id="monitor-sheet-close" class="sheet-close" type="button" aria-label="Close CatMonitor form"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div><div id="monitor-sheet-body" class="sheet-body"></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript><p class="no-script">JavaScript is needed to load device readings and use the controls.</p></noscript>
+  <script>
+    'use strict';
+    let TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+    const state = { airpet: null, petlibro: null, profiles: [], visits: [], visitsLoaded: false, profilesLoaded: false, busy: false, controls: new Map(), controlFlights: new Map() };
+    const $ = id => document.getElementById(id);
+    function el(tag, className, text) { const n = document.createElement(tag); if (className) n.className = className; if (text !== undefined) n.textContent = text; return n; }
+    function icon(name, className='') { const svg = document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('aria-hidden','true'); if (className) svg.setAttribute('class', className); const use = document.createElementNS('http://www.w3.org/2000/svg','use'); use.setAttribute('href','#i-'+name); svg.append(use); return svg; }
+    function finite(value) { return value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value)); }
+    function scalar(value, fallback='Not reported') { return typeof value === 'string' || typeof value === 'number' ? String(value).slice(0,180) : fallback; }
+    function first(obj, keys) { for (const key of keys) if (obj?.[key] !== null && obj?.[key] !== undefined && obj?.[key] !== '') return obj[key]; return null; }
+    function list(value) { if (Array.isArray(value)) return value; for (const key of ['list','records','rows','devices','cats','catInfoList','data']) if (Array.isArray(value?.[key])) return value[key]; return []; }
+    function bool(value) { if ([true,1,'1','true','online','ONLINE','enabled'].includes(value)) return true; if ([false,0,'0','false','offline','OFFLINE','disabled'].includes(value)) return false; return null; }
+    function dateOf(value) { if (value === null || value === undefined || value === '') return null; if (typeof value === 'number' || /^\d{10,13}$/.test(String(value))) { const n = Number(value); if (!Number.isFinite(n) || n < 1000000000) return null; const d = new Date(n < 100000000000 ? n*1000 : n); return Number.isNaN(+d) ? null : d; } if (typeof value !== 'string' || !/(Z|[+-]\d\d:?\d\d)$/.test(value)) return null; const d = new Date(value); return Number.isNaN(+d) ? null : d; }
+    function time(value, options={}) { const d=dateOf(value); return d ? new Intl.DateTimeFormat('en-US',{timeZone:TZ,month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short',...options}).format(d) : null; }
+    function timeStamp(value) { return time(value) || 'Time not available'; }
+    function timeElement(value) { const stamp=el('time','',timeStamp(value));const date=dateOf(value);if(date){stamp.dateTime=date.toISOString();stamp.dataset.activityTime=stamp.dateTime;}return stamp; }
+    function updateHomeDate() { $('home-date').textContent=new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'long',month:'short',day:'numeric'}).format(new Date()); }
+    function applyActivityTimezone(zone) { try{new Intl.DateTimeFormat('en-US',{timeZone:zone});TZ=zone;updateHomeDate();document.querySelectorAll('time[data-activity-time]').forEach(stamp=>stamp.textContent=timeStamp(stamp.dataset.activityTime));$('activity-timezone').textContent='Activity times: '+zone.replaceAll('_',' ');}catch{} }
+    function goodCode(code) { return code === undefined || code === null || [0,200,'0','200','SUCCESS','success'].includes(code); }
+    function upstreamOkay(status,code) { return (!finite(status) || (Number(status)>=200 && Number(status)<300)) && goodCode(code); }
+    function onlineText(value) { const b=bool(value); return b===true ? 'Reported online' : b===false ? 'Reported offline' : 'Online state not reported'; }
+    function enabledText(value) { const b=bool(value); return b===true ? 'Enabled' : b===false ? 'Disabled' : 'Not reported'; }
+    function errorMessage(payload,provider) { if (payload?.paused) return 'AIRPET login checks are paused after a temporary account lockout. Feeder data is still available.'; if (payload?.authenticated === false) return payload?.configured === false || payload?.error?.code==='NOT_CONFIGURED' ? provider+' is not configured yet.' : provider+' cloud sign-in has not connected. Its readings are pending until the connection succeeds.'; if (payload?.error) return 'The '+provider+' data could not be retrieved. Try again using Refresh.'; return 'The data service could not be reached. Try again using Refresh.'; }
+    function sharedReadPath(path) { const url=new URL(path,location.origin);const provider=url.pathname==='/api/check'?'petlibro':url.pathname==='/api/airpet'?'airpet':null;if(!provider)return path;url.pathname='/api/control';url.searchParams.set('provider',provider);if(!url.searchParams.get('view'))url.searchParams.set('view','summary');return url.pathname+url.search; }
+    async function api(path,timeoutMs=35000) { path=sharedReadPath(path);const controller = new AbortController(); const timer = setTimeout(()=>controller.abort(),timeoutMs); try { const response=await fetch(path,{method:'GET',cache:'no-store',credentials:'same-origin',headers:{accept:'application/json'},signal:controller.signal}); let data; try { data=await response.json(); } catch { throw new Error('The data service returned an unreadable response.'); } return { ok:response.ok,data }; } finally { clearTimeout(timer); } }
+    function badge(provider,mode,text) { const target=$(provider+'-badge'); target.className='badge '+mode; target.textContent=text; }
+    function showChecked(target, payload, label='Last checked') { const line=el('p','summary-check');line.append(document.createTextNode(label+': '),timeElement(payload?.checkedAt));target.append(line); }
+    function deviceRow(device,index=0) { const row=el('div','device'); row.id='airpet-device-'+(device.index??index); const left=el('div'); left.append(el('div','device-name',scalar(device.name,'Litter box'))); const model=first(device,['modelName','model']); if (model) left.append(el('div','device-meta',scalar(model))); const right=el('div','device-report '+(bool(device.online)===true?'online':bool(device.online)===false?'offline':''),bool(device.online)===null?'Check in Box status':onlineText(device.online)); row.append(left,right); return row; }
+    function connectionDetails(payload) {
+      const attempts=Array.isArray(payload?.attempts)?payload.attempts:[];
+      const code=payload?.error&&typeof payload.error==='object'?payload.error.code:null;
+      if(!attempts.length&&!code)return null;
+      const details=el('details','notice');details.append(el('summary','','Connection details'));
+      if(attempts.length){const note=el('p','helper','The service tried these account formats. Codes describe the cloud response; they do not describe the litter box itself.');note.style.marginTop='8px';details.append(note);for(const attempt of attempts.slice(0,3)){const parts=[];if(/^[012]$/.test(String(attempt.accountType)))parts.push('Account format '+attempt.accountType);if(finite(attempt.status))parts.push('HTTP '+attempt.status);if(finite(attempt.code))parts.push('vendor code '+attempt.code);if(parts.length)details.append(el('p','helper',parts.join(' · ')));}}
+      if(typeof code==='string'&&/^[A-Z_]{1,48}$/.test(code))details.append(el('p','helper','Connection code: '+code));
+      if(finite(payload?.error?.upstreamCode))details.append(el('p','helper','Vendor code: '+payload.error.upstreamCode));
+      return details;
+    }
+    function showSummaryError(provider,payload,message) { const target=$(provider+'-summary'); target.replaceChildren(el('p','summary-message error',message||errorMessage(payload,provider==='airpet'?'AIRPET':'PETLIBRO'))); const diagnostics=connectionDetails(payload);if(diagnostics)target.append(diagnostics); if (payload?.checkedAt) showChecked(target,payload); if(provider==='petlibro')$('feeders').hidden=true;else $('airpet-controls').hidden=true; badge(provider,'error',payload?.paused?'Login checks paused':payload?.authenticated===false?'Cloud not connected':'Could not check cloud'); }
+    async function loadSummary(provider) {
+      badge(provider,'loading','Checking cloud');
+      const target=$(provider+'-summary');
+      target.replaceChildren(el('p','summary-message','Checking the connection and available devices…'));
+      try {
+        const result=await api(provider==='airpet'?'/api/airpet':'/api/check');
+        const p=result.data; state[provider]=p;
+        if (p.authenticated!==true) { showSummaryError(provider,p); return; }
+        badge(provider,'connected','Cloud connected');
+        const devices=list(p.devices);
+        target.replaceChildren();
+        if (!result.ok || p.error || (provider==='airpet'&&!upstreamOkay(p.deviceStatus,p.deviceCode))) { target.append(el('p','summary-message error','Cloud authentication succeeded, but the device list could not be retrieved.')); if(provider==='petlibro')$('feeders').hidden=true; showChecked(target,p); return; }
+        if (provider==='airpet') {
+          if (devices.length) { const group=el('div','device-list'); devices.forEach((d,i)=>group.append(deviceRow(d,i))); target.append(group); }
+          else target.append(el('p','summary-message','No litter boxes were returned for this account.'));
+          $('profiles-button').disabled=false;
+          $('box-status-button').disabled=!devices.length;
+          $('box-records-button').disabled=!devices.length;
+          $('airpet-controls').hidden=!devices.length;
+          if(devices.length)refreshAirpetControls(false);
+        } else {
+          target.append(el('p','summary-message',devices.length ? devices.length+' '+(devices.length===1?'feeder is':'feeders are')+' available to this account.' : 'No feeders were returned for this account.'));
+          renderFeeders(devices);
+        }
+        showChecked(target,p);
+      } catch (error) { state[provider]=null; showSummaryError(provider,null,error.name==='AbortError'?'The connection check took too long. Try Refresh overview again.':null); }
+    }
+    async function refreshOverview() {
+      if(state.busy) return;
+      state.busy=true; $('refresh').disabled=true; $('refresh').setAttribute('aria-busy','true');
+      ['profiles-button','box-status-button','box-records-button'].forEach(id=>$(id).disabled=true);
+      await Promise.allSettled([loadSummary('airpet'),loadSummary('petlibro')]);
+      if (state.airpet?.authenticated!==true && !state.profilesLoaded) $('profiles-note').textContent='Cat profiles will be available after AIRPET cloud authentication succeeds.';
+      const available=[state.airpet,state.petlibro].reduce((sum,p)=>sum+(p?.authenticated===true?list(p.devices).length:0),0);$('home-availability').textContent=available?available+' devices available':'Devices not connected';
+      state.busy=false; $('refresh').disabled=false; $('refresh').setAttribute('aria-busy','false');window.dispatchEvent(new CustomEvent('catmonitor:devices'));
+    }
+    function setCatLine(id,label,text) { const target=$(id); target.replaceChildren(document.createTextNode(label+' '),el('strong','',text)); }
+    function catName(cat) { return scalar(first(cat,['petName','nickname','nickName','catName','name']),''); }
+    function normalizedName(value) { return String(value||'').toLowerCase().trim(); }
+    function recordPet(record) { const id=first(record,['catInfoId','catId','petId']); if(String(id)==='0')return ''; const direct=first(record,['catNickname','petName','catName','nickname','nickName']); if (direct) return scalar(direct,''); const nested=record.catInfo || record.cat; if (nested&&typeof nested==='object') { const n=catName(nested); if(n) return n; } if(id!==null){ const profile=state.profiles.find(p=>String(first(p,['catInfoId','catId','petId','id']))===String(id)); if(profile) return catName(profile); } return ''; }
+    function recordDate(record) { return first(record,['recordedAtUtc','recordedAtMs','eventTime','timestamp','createTime','createdAt','time']); }
+    function weightText(value,unit=null) { if(!finite(value)||Number(value)<0)return null;const amount=Number(value);if(unit!=='kg')return amount.toLocaleString('en-US',{maximumFractionDigits:2})+' (unit not confirmed)';return amount.toLocaleString('en-US',{maximumFractionDigits:2})+' kg / '+(amount*2.2046226218).toLocaleString('en-US',{maximumFractionDigits:1})+' lb'; }
+    function updateCats() { window.dispatchEvent(new CustomEvent('catmonitor:vendor-profiles',{detail:{profiles:state.profiles,visits:state.visits,profilesLoaded:state.profilesLoaded,visitsLoaded:state.visitsLoaded}})); }
+    async function loadProfiles() {
+      const button=$('profiles-button'); button.disabled=true; button.textContent='Loading profiles…'; $('profiles-note').textContent='Requesting the cat profiles visible to this AIRPET account…';
+      try {
+        const {ok,data}=await api('/api/airpet?view=cats');
+        if(!ok || data.authenticated!==true || !upstreamOkay(data.catStatus,data.catCode)) throw new Error(errorMessage(data,'AIRPET'));
+        state.profiles=list(data.cats);state.profilesLoaded=true;updateCats();
+        $('profiles-note').replaceChildren(document.createTextNode((state.profiles.length ? state.profiles.length+' '+(state.profiles.length===1?'profile':'profiles')+' returned by AIRPET.' : 'AIRPET connected, but no cat profiles were returned for this account.')+' Checked '),timeElement(data.checkedAt),document.createTextNode('.'));
+      } catch(error) { $('profiles-note').textContent=error.message; }
+      finally { button.disabled=false; button.textContent=state.profilesLoaded?'Refresh cat profiles':'Retry cat profiles'; }
+    }
+    function setupDetail(button,target,title,loader) {
+      let loaded=false,loading=false;
+      async function run() {
+        if(loading)return;loading=true;
+        const head=el('div','detail-head');head.append(el('h3','',title));
+        const retry=el('button','text-button','Refresh');retry.type='button';retry.addEventListener('click',run);head.append(retry);
+        const body=el('div','detail-body');body.setAttribute('aria-live','polite');body.append(el('p','loading-text','Loading…'));target.replaceChildren(head,body);retry.disabled=true;
+        try { await loader(body);loaded=true; } catch(error) { body.replaceChildren(el('p','error-box',error.message||'This detail could not be retrieved. Try Refresh.')); }
+        finally { retry.disabled=false;loading=false; }
+      }
+      button.addEventListener('click',()=>{ const opened=button.getAttribute('aria-expanded')==='true';button.setAttribute('aria-expanded',String(!opened));target.hidden=opened;if(!opened&&!loaded)run(); });
+    }
+    function metric(label,value,small=false){const item=el('dl','metric');item.append(el('dt','',label),el('dd',small?'small':'',value));return item;}
+    function addNote(target,text,warning=false){target.append(el('p','notice'+(warning?' warning':''),text));}
+    function innerData(entry) { return entry&&typeof entry==='object'&&'data' in entry?entry.data:entry; }
+    async function loadBoxStatus(body) {
+      const {ok,data}=await api('/api/airpet?view=status&device=0');
+      if(!ok || data.authenticated!==true || data.error) throw new Error(errorMessage(data,'AIRPET'));
+      body.replaceChildren();
+      const status=data.status||{}; const metrics=el('div','metrics');
+      const onlineEntry=status.online; const online=innerData(onlineEntry);
+      let onlineValue=online!==null&&typeof online==='object'?first(online,['online','isOnline','onlineStatus']):online;
+      if(onlineEntry?.error||!upstreamOkay(onlineEntry?.status,onlineEntry?.code))onlineValue=null;
+      metrics.append(metric('Device connection',onlineText(onlineValue),true));
+      const observedOnline=bool(onlineValue);
+      if(observedOnline!==null) {
+        const index=Number.isInteger(data.device?.index)?data.device.index:0;
+        const device=list(state.airpet?.devices).find((d,i)=>(d.index??i)===index);
+        if(device)device.online=observedOnline;
+        const row=$('airpet-device-'+index);
+        if(row)row.replaceWith(deviceRow({...device,...data.device,online:observedOnline},index));
+      }
+      const useEntry=status.useTimes;const uses=innerData(useEntry);
+      const useValue=uses&&typeof uses==='object'?first(uses,['boxUseTimes','todayUseTimes','todayCount','useTimes','count']):uses;
+      metrics.append(metric('Vendor use counter',upstreamOkay(useEntry?.status,useEntry?.code)&&!useEntry?.error&&finite(useValue)?scalar(useValue):'Not reported',!finite(useValue)));
+      const deodorantEntry=status.deodorant;const deodorant=innerData(deodorantEntry);
+      const remaining=first(deodorant,['remainingDays','remainDays','surplusDays']);
+      if(!deodorantEntry?.error&&upstreamOkay(deodorantEntry?.status,deodorantEntry?.code)&&finite(remaining))metrics.append(metric('Deodorant remaining',remaining+' days'));
+      body.append(metrics);
+      addNote(body,'Device connection is the vendor’s reported online state. Cloud authentication is shown separately above. The use counter’s time window may differ from the activity shown here.');
+      const unavailable=Object.values(status).filter(s=>s?.error||!upstreamOkay(s?.status,s?.code)).length;
+      if(unavailable)addNote(body,'Some box status information could not be retrieved. Available readings are shown above.',true);
+      showChecked(body,data,'Details checked');
+    }
+    function formatSeconds(value) { if(!finite(value))return null; const seconds=Math.round(Number(value));if(seconds<0)return null;return seconds>=60?Math.floor(seconds/60)+'m '+seconds%60+'s':seconds+'s'; }
+    function visitRow(record) {
+      const row=el('div','list-item'); const main=el('div','list-main');const pet=recordPet(record);
+      const confirmedVisit=record.eventType===3&&record.confirmed===1;const kind=confirmedVisit?'litter-box visit':'litter-box observation';main.append(el('div','list-title',pet?pet+' · '+kind:kind[0].toUpperCase()+kind.slice(1)+' · cat not identified'));
+      const parts=[];const duration=first(record,['costTime','durationSeconds','useSeconds','visitDurationSeconds']);if(formatSeconds(duration))parts.push('Duration '+formatSeconds(duration));
+      const kg=first(record,['weightKg','bodyWeightKg']);const weight=kg!==null?weightText(kg,'kg'):weightText(record.weight);if(weight)parts.push('Reported weight '+weight);
+      if(parts.length)main.append(el('div','list-sub',parts.join(' · ')));
+      const stamp=el('div','list-end');stamp.append(timeElement(recordDate(record)));row.append(main,stamp);return row;
+    }
+    async function loadBoxVisits(body) {
+      body.replaceChildren();const rows=el('div'); const more=el('button','action load-more','Load five more');more.type='button';let offset=0;
+      async function page(){more.disabled=true;const {ok,data}=await api('/api/airpet?view=records&device=0&offset='+offset);if(!ok||data.authenticated!==true||data.error||!upstreamOkay(data.status,data.code))throw new Error(errorMessage(data,'AIRPET'));const records=list(data.records);if(offset===0){state.visits=[];rows.replaceChildren();}state.visits.push(...records);state.visitsLoaded=true;updateCats();if(!records.length&&offset===0)rows.append(el('p','empty','No litter-box records were returned in this history window.'));else records.forEach(r=>rows.append(visitRow(r)));offset+=records.length;more.hidden=records.length<5||offset>=Number(data.recordCount||0)||offset>=50;more.disabled=false;return data;}
+      body.append(rows);const data=await page();body.append(more);more.addEventListener('click',async()=>{try{await page();}catch(e){addNote(body,e.message,true);more.disabled=false;}});
+      addNote(body,'Only confirmed visits are labeled as visits; other records are observations. Records do not distinguish urine from stool. Names appear only when a record identifies a cat or matches a loaded cat profile. This is a limited set of recent records, not a complete daily count.');
+      showChecked(body,data,'Activity checked');
+    }
+    function renderFeeders(devices) {
+      const target=$('feeders');
+      // Preserve opened detail panels when the same devices appear on a later overview refresh.
+      const signature=JSON.stringify(devices.map((d,i)=>[d.index??i,d.name,d.serialMasked,d.model]));
+      if(target.dataset.signature===signature){devices.forEach((d,i)=>{const p=$('feeder-online-'+i);if(p)p.textContent=onlineText(d.online);});target.hidden=!devices.length;return;}
+      target.dataset.signature=signature;target.replaceChildren();target.hidden=!devices.length;
+      devices.forEach((device,i)=>{
+        const index=Number.isInteger(device.index)?device.index:i;const card=el('article','feeder-card');const top=el('div','feeder-top');top.append(el('h3','',scalar(device.name,'Feeder '+(i+1))));const report=el('p','feeder-device',onlineText(device.online));report.id='feeder-online-'+i;top.append(report);card.append(top);
+        const actions=el('div','feeder-actions');
+        for(const [view,label,iconName] of [['plans','Schedule','calendar'],['history','Recent activity','clock']]){
+          const button=el('button','action');button.type='button';button.append(icon(iconName),document.createTextNode(label),icon('chevron','chevron'));button.setAttribute('aria-expanded','false');const panel=el('section','detail');panel.id='feeder-'+i+'-'+view;panel.hidden=true;button.setAttribute('aria-controls',panel.id);actions.append(button);setupDetail(button,panel,label,body=>view==='plans'?loadPlans(index,body):loadFeederHistory(index,body));card.append(panel);
+        }
+        const controls=el('button','action');controls.type='button';controls.append(icon('settings'),document.createTextNode('Controls'));controls.addEventListener('click',()=>openDeviceControls('petlibro',index));actions.append(controls);
+        card.insertBefore(actions,card.children[1]);target.append(card);
+      });
+    }
+    function scheduleTime(plan) {
+      const raw=first(plan,['executionTime','time']);const zone=plan.timezone;
+      const stamped=time(raw);if(stamped)return stamped;
+      if(typeof raw==='string'&&/^\d{1,2}:\d{2}(:\d{2})?$/.test(raw)){
+        const parts=raw.split(':').map(Number);if(parts[0]>23||parts[1]>59)return 'Time not available';
+        if(zone==='America/Los_Angeles'||zone==='US/Pacific'){const h=parts[0];return (h%12||12)+':'+String(parts[1]).padStart(2,'0')+' '+(h>=12?'PM':'AM')+' Pacific';}
+        return raw+' · '+(zone||'time zone not provided');
+      }
+      return scalar(raw,'Time not available');
+    }
+    function repeatsEveryDay(plan) { const days=plan.repeatDays;return Array.isArray(days)&&days.length===7&&new Set(days).size===7&&days.every(day=>Number.isInteger(day)&&day>=1&&day<=7); }
+    async function loadPlans(index,body) {
+      const {ok,data}=await api('/api/check?view=plans&device='+index);
+      if(!ok||data.authenticated!==true||data.error)throw new Error(errorMessage(data,'PETLIBRO'));
+      body.replaceChildren();const plans=list(data.plans);
+      if(!plans.length)body.append(el('p','empty','No feeding schedules were returned.'));
+      plans.forEach((plan,i)=>{const row=el('div','list-item');const main=el('div','list-main');const title=el('div','list-title'),stamp=first(plan,['executionTime','time']);if(dateOf(stamp))title.append(timeElement(stamp));else title.textContent=scheduleTime({...plan,timezone:plan.timezone||data.timezone});main.append(title);const bits=[enabledText(plan.enabled)];if(finite(plan.portions))bits.push(plan.portions+' '+(Number(plan.portions)===1?'portion':'portions'));const days=Array.isArray(plan.repeatDayNames)?plan.repeatDayNames.filter(x=>typeof x==='string'):[];bits.push(repeatsEveryDay(plan)?'Every day':days.length?days.join(', '):'Repeat days not reported');main.append(el('div','list-sub',bits.join(' · ')));row.append(main);body.append(row);});
+      const enabledPlans=plans.filter(plan=>bool(plan.enabled)===true);
+      if(bool(data.status?.feedingPlanEnabled)===true&&enabledPlans.length&&plans.every(plan=>bool(plan.enabled)!==null)&&enabledPlans.every(plan=>repeatsEveryDay(plan)&&finite(plan.portions)&&Number(plan.portions)>=0)){
+        const total=enabledPlans.reduce((sum,plan)=>sum+Number(plan.portions),0);
+        if(Number.isFinite(total)){const note=el('p','notice');note.append(document.createTextNode('Scheduled total: '),el('strong','',total.toLocaleString('en-US',{maximumFractionDigits:10})+' '+(total===1?'portion':'portions')+' per day'));body.append(note);}
+      }
+      if(data.status){const enabled=bool(data.status.feedingPlanEnabled);if(enabled!==null)addNote(body,'Feeder schedule switch: '+(enabled?'enabled':'disabled')+'.');}
+      const zones=Array.isArray(data.timezones)?data.timezones:[];
+      if(zones.some(z=>z!==TZ&&z!=='US/Pacific'))addNote(body,'Some schedule times use the device’s configured time zone, shown beside those times. Converting them to your selected timezone needs a specific date.',true);
+      addNote(body,'Schedules describe planned dispensing. Portions are device units; they are not confirmed grams or food eaten.');
+      if(Array.isArray(data.warnings)&&data.warnings.length)addNote(body,'PETLIBRO returned a qualification for this schedule. Verify unusual or missing times in the PETLIBRO app.',true);
+      showChecked(body,data,'Schedule checked');
+    }
+    function feederEvent(record) {
+      const row=el('div','list-item');const main=el('div','list-main');const kind=String(record.kind||'').toLowerCase();
+      let title='Feeder activity';if(kind.includes('dispens')||kind==='feeding'||finite(record.actualPortions))title='Food dispensed';else if(kind.includes('eat')||finite(record.eatingDurationSeconds))title='Eating visit detected';
+      if(record.petName)title+=' · '+scalar(record.petName,'');main.append(el('div','list-title',title));
+      const parts=[];if(finite(record.actualPortions))parts.push(record.actualPortions+' portions dispensed');if(finite(record.expectedPortions)&&Number(record.expectedPortions)!==Number(record.actualPortions))parts.push(record.expectedPortions+' portions requested');if(formatSeconds(record.eatingDurationSeconds))parts.push(formatSeconds(record.eatingDurationSeconds)+' detected');if(bool(record.lowFoodWarning)===true)parts.push('Low food reported');
+      if(parts.length)main.append(el('div','list-sub',parts.join(' · ')));
+      const stamp=el('div','list-end');stamp.append(timeElement(first(record,['recordedAtUtc','recordedAtMs'])));row.append(main,stamp);return row;
+    }
+    async function loadFeederHistory(index,body) {
+      body.replaceChildren();const summary=el('div','metrics');const rows=el('div');rows.style.marginTop='17px';const more=el('button','action load-more','Load five more');more.type='button';let offset=0;let checked;
+      async function page(){more.disabled=true;const {ok,data}=await api('/api/check?view=history&device='+index+'&offset='+offset);if(!ok||data.authenticated!==true||data.error)throw new Error(errorMessage(data,'PETLIBRO'));const records=list(data.records);if(offset===0){summary.replaceChildren();if(finite(data.totals?.dispensedPortions))summary.append(metric('Portions dispensed',scalar(data.totals.dispensedPortions)));if(finite(data.totals?.eatingVisits))summary.append(metric('Eating visits detected',scalar(data.totals.eatingVisits)));rows.replaceChildren();if(!records.length)rows.append(el('p','empty','No feeder activity was returned in this history window.'));}records.forEach(record=>rows.append(feederEvent(record)));offset=finite(data.nextOffset)?Number(data.nextOffset):offset+records.length;more.hidden=data.hasMore!==true||!records.length;more.disabled=false;checked=data;}
+      body.append(summary,rows);await page();body.append(more);more.addEventListener('click',async()=>{try{await page();}catch(error){addNote(body,error.message,true);more.disabled=false;}});
+      const start=checked.requestedRange?.start,end=checked.requestedRange?.end;if(dateOf(start)&&dateOf(end)){const note=el('p','notice');note.append(document.createTextNode('Requested window: '),timeElement(start),document.createTextNode(' – '),timeElement(end),document.createTextNode('.'));body.append(note);}
+      if(Number(checked.totals?.dispenseEventsMissingAmount)>0)addNote(body,'Some dispensing records did not report an amount. The portion total includes only known amounts.',true);
+      if(Array.isArray(checked.warnings)&&checked.warnings.length)addNote(body,'Some returned records could be missing from, or outside, the requested history window. The displayed totals may be incomplete.',true);
+      addNote(body,'Totals describe the records returned for this request. History may be incomplete. Food dispensed and eating visits are separate observations.');
+      showChecked(body,checked,'Activity checked');
+    }
+
+    let sheetBusy=false,toastTimer,sheetVersion=0,airpetLiveReads=0,airpetWriteBusy=false;
+    const controlIcon={clean:'clean',level:'level',pause:'pause',resume:'play',manual_feed:'bowl',lid_open:'play',auto_clean:'clean',deodorant_reminder:'bell',reset_waste_counter:'trash',child_lock:'lock',shake:'activity',deodorant_replaced:'check',do_not_disturb:'clock',indicator_auto_off:'clock',add_cleaning_schedule:'plus',update_cleaning_schedule:'calendar',delete_cleaning_schedule:'trash',plan_add:'plus',plan_update:'calendar',plan_delete:'trash',plan_enabled:'calendar',plan_today_enabled:'calendar',schedule_enabled:'calendar',today_enabled:'calendar',desiccant_reset:'refresh'};
+    function toast(message) { clearTimeout(toastTimer);$('toast').textContent=message;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,6500); }
+    function syncAirpetControlAvailability(){const busy=airpetLiveReads>0||airpetWriteBusy||$('airpet-connect-controls').dataset.busy==='true';$('airpet-connect-controls').disabled=busy;document.querySelectorAll('#airpet-command-grid button,#airpet-settings button').forEach(button=>button.disabled=busy||button.dataset.capabilityEnabled!=='true');}
+    function invalidateAirpetLiveState(message){document.querySelectorAll('#airpet-command-grid button').forEach(button=>button.dataset.capabilityEnabled='false');$('airpet-control-state').textContent=message||'Live state is unavailable. Refresh before sending a command.';$('airpet-control-state').style.color='var(--red)';$('airpet-connect-controls').textContent='Retry live state';}
+    function airpetControlBusy(){return airpetLiveReads>0||airpetWriteBusy||$('airpet-connect-controls').dataset.busy==='true';}
+    function controlError(data,fallback='The device request could not be completed.') { return typeof data?.message==='string'?data.message:typeof data?.error?.message==='string'?data.error.message:typeof data?.error==='string'?data.error:fallback; }
+    async function controlCatalog(provider,index,live=false) {
+      const key=provider+':'+index+':'+live;
+      if(state.controlFlights.has(key))return state.controlFlights.get(key);
+      const liveRead=provider==='airpet'&&live;if(liveRead){airpetLiveReads++;syncAirpetControlAvailability();}
+      const flight=(async()=>{const {ok,data}=await api('/api/control?provider='+encodeURIComponent(provider)+'&device='+index+(live&&provider==='airpet'?'&live=1':''),60000);if(!ok||data.ok===false||data.error)throw new Error(controlError(data,'Controls could not be loaded.'));if(!data.device?.ref||!Array.isArray(data.actions))throw new Error('The device did not return a usable control configuration.');state.controls.set(provider+':'+index,data);return data;})();
+      state.controlFlights.set(key,flight);try{return await flight;}catch(error){if(liveRead)invalidateAirpetLiveState(error.message);throw error;}finally{state.controlFlights.delete(key);if(liveRead){airpetLiveReads--;syncAirpetControlAvailability();}}
+    }
+    function currentActionSummary(action,catalog={}) {
+      if(action.kind==='command'||['plan_add','add_cleaning_schedule'].includes(action.id))return '';
+      const periodKey=action.id==='do_not_disturb'?'doNotDisturbPeriods':action.id==='indicator_auto_off'?'indicatorOffPeriods':null;
+      if(periodKey){const periods=catalog.values?.[periodKey];if(!Array.isArray(periods))return '';if(!periods.length)return 'Not scheduled';if(periods.length===1){const period=periods[0];const parts=[];if(typeof period.enabled==='boolean')parts.push(period.enabled?'On':'Off');if(typeof period.startTime==='string'&&typeof period.endTime==='string')parts.push(period.startTime+'–'+period.endTime+' · device clock');return parts.join(' · ');}return periods.length+' periods';}
+      const fields=Array.isArray(action.fields)?action.fields:[];const parts=[];
+      for(const field of fields){if(field.value===undefined||field.value===null)continue;if(field.type==='boolean')parts.push(field.value?'On':'Off');else if(field.name==='delayMinutes')parts.push(field.value+' min after leaving');else if(fields.length===1&&['number','text','select'].includes(field.type)){const option=field.options?.find(o=>String(typeof o==='object'?o.value:o)===String(field.value));if(field.type!=='select'||option!==undefined)parts.push(scalar(option?.label??field.value,''));}}
+      return parts.join(' · ');
+    }
+    function controlRow(action,catalog,provider,index) {
+      const button=el('button','control-row');button.type='button';button.append(icon(controlIcon[action.id]||'settings'));const copy=el('span','row-copy',scalar(action.label,action.id));const summary=action.enabled===false?(action.unavailableReason||action.disabledReason||'Currently unavailable'):currentActionSummary(action,catalog);if(summary)copy.append(el('small','',summary));button.append(copy,icon('chevron','chevron'));button.disabled=action.enabled===false;if(provider==='airpet')button.dataset.capabilityEnabled=String(action.enabled!==false);button.title=action.unavailableReason||action.disabledReason||'';button.addEventListener('click',()=>openActionSheet(provider,index,catalog,action));return button;
+    }
+    function actionControlKind(action) { return ['add_cleaning_schedule','update_cleaning_schedule','delete_cleaning_schedule'].includes(action.id)?'schedule':action.kind||'settings'; }
+    function renderAirpetControls(catalog) {
+      const grid=$('airpet-command-grid'),settings=$('airpet-settings');grid.replaceChildren();settings.replaceChildren();
+      const live=catalog.state?.verified===true&&Boolean(dateOf(catalog.state?.receivedAt));
+      const commands=catalog.actions.filter(a=>a.kind==='command');
+      for(const action of commands){const button=el('button','control-tile'+(action.id==='clean'?' primary':action.id==='pause'?' stop':''));button.type='button';button.append(icon(controlIcon[action.id]||'activity'),el('span','',scalar(action.label,action.id)));button.dataset.capabilityEnabled=String(action.enabled!==false&&live);button.disabled=action.enabled===false||!live;button.title=action.unavailableReason||action.disabledReason||'';button.addEventListener('click',()=>openActionSheet('airpet',0,catalog,action));grid.append(button);}
+      grid.hidden=!commands.length;
+      for(const [kind,title] of [['schedule','Cleaning schedule'],['settings','Device settings']]){const actions=catalog.actions.filter(a=>actionControlKind(a)===kind);if(!actions.length)continue;const heading=el('h3','',title);heading.style.cssText='font-size:13px;margin:20px 3px 8px;color:var(--muted)';settings.append(heading);if(kind==='schedule'){const clock=el('p','helper',scheduleClockLabel('airpet',0,catalog));clock.style.margin='0 3px 8px';settings.append(clock);}const group=el('div','settings-group');group.style.marginTop='0';for(const action of actions)group.append(controlRow(action,catalog,'airpet',0));settings.append(group);}
+      settings.hidden=!settings.childElementCount;
+      const liveError=typeof catalog.liveStateError==='string'&&catalog.liveStateError;
+      $('airpet-connect-controls').textContent=liveError?'Retry live state':live?'Refresh live state':'Connect controls';
+      const label=liveError||live&&typeof catalog.state?.label==='string'&&catalog.state.label||(catalog.online===false?'Machine reported offline':'Connect controls to check the machine’s current state.');
+      $('airpet-control-state').replaceChildren(document.createTextNode(label));if(live&&catalog.state?.receivedAt)$('airpet-control-state').append(document.createTextNode(' · '),timeElement(catalog.state.receivedAt));
+      $('airpet-control-state').style.margin='0 2px 12px';$('airpet-control-state').style.color=liveError?'var(--red)':'var(--muted)';syncAirpetControlAvailability();
+    }
+    async function refreshAirpetControls(live) {
+      const button=$('airpet-connect-controls');if(airpetControlBusy())return;button.dataset.busy='true';syncAirpetControlAvailability();
+      $('airpet-control-state').textContent=live?'Checking the machine’s live state…':'Loading available controls…';
+      try { const catalog=await controlCatalog('airpet',0,live);renderAirpetControls(catalog); }
+      catch(error){invalidateAirpetLiveState(error.message);button.textContent=live?'Retry live state':'Retry controls';}
+      finally{delete button.dataset.busy;syncAirpetControlAvailability();}
+    }
+    function openSheet(title,subtitle='') { sheetVersion++;const dialog=$('control-sheet');$('sheet-title').textContent=title;$('sheet-subtitle').textContent=subtitle;$('sheet-body').replaceChildren();$('sheet-close').disabled=false;if(!dialog.open)dialog.showModal();return $('sheet-body'); }
+    async function openDeviceControls(provider,index) {
+      const known=list(state[provider]?.devices).find((d,i)=>(d.index??i)===index);const body=openSheet(scalar(known?.name,'Device')+' controls','Choose an action or setting.');body.append(el('p','loading-text','Loading device controls…'));const version=sheetVersion;
+      try {const catalog=await controlCatalog(provider,index);if(!$('control-sheet').open||version!==sheetVersion)return;body.replaceChildren();const groups=[['command','Quick actions'],['schedule',provider==='airpet'?'Cleaning schedule':'Meal schedule'],['settings','Device settings']];
+        for(const [kind,title] of groups){const actions=catalog.actions.filter(a=>actionControlKind(a)===kind);if(!actions.length)continue;const heading=el('h3','',title);heading.style.cssText='font-size:13px;margin:20px 3px 8px;color:var(--muted)';body.append(heading);const group=el('div','settings-group');group.style.marginTop='0';for(const action of actions)group.append(controlRow(action,catalog,provider,index));body.append(group);}
+        if(!catalog.actions.length)body.append(el('p','empty','No controls are available for this device.'));showChecked(body,catalog,'Controls checked');
+      }catch(error){if(version===sheetVersion&&$('control-sheet').open)body.replaceChildren(el('p','error-box',error.message));}
+    }
+    function normalizeOptions(field) { return (Array.isArray(field.options)?field.options:[]).map(option=>typeof option==='object'&&option!==null?{value:option.value,label:scalar(option.label??option.value,'Option')}:{value:option,label:scalar(option,'Option')}); }
+    function planIdentity(plan) { return first(plan,['planId','id','feedingPlanId']); }
+    function planValue(plan,name) { const keys={executionTime:['executionTime','time'],portions:['portions','grainNum'],repeatDays:['repeatDays','repeatDay'],label:['label','name'],enableAudio:['enableAudio','audioEnabled'],enabled:['enabled','enable']};return first(plan,keys[name]||[name]); }
+    function scheduleClockLabel(provider,index,catalog) {
+      const timezone=first(catalog,['timezone'])||first(catalog.values,['timezone'])||(provider==='petlibro'?list(state.petlibro?.devices).find((d,i)=>(d.index??i)===index)?.timezone:null);
+      if(provider==='airpet')return 'Times use the litter box’s device clock'+(typeof timezone==='string'?' ('+scalar(timezone)+')':'')+'.';
+      return timezone?'Schedule times: '+(['America/Los_Angeles','US/Pacific'].includes(timezone)?'Los Angeles (Pacific)':scalar(timezone)):null;
+    }
+    function actionSelection(provider,catalog,action) {
+      if(provider==='petlibro'&&action.fields?.some(field=>field.name==='planId'))return {key:'planId',kind:'meal',rows:Array.isArray(catalog.plans)?catalog.plans:[],partialUpdate:action.id==='plan_update'};
+      if(provider!=='airpet')return null;
+      if(['update_cleaning_schedule','delete_cleaning_schedule'].includes(action.id))return {key:'scheduleId',kind:'cleaning',rows:Array.isArray(catalog.values?.cleaningSchedules)?catalog.values.cleaningSchedules:[],partialUpdate:action.id==='update_cleaning_schedule'};
+      const key=action.id==='do_not_disturb'?'doNotDisturbPeriods':action.id==='indicator_auto_off'?'indicatorOffPeriods':null;
+      return key?{key:'periodId',kind:'period',rows:Array.isArray(catalog.values?.[key])?catalog.values[key]:[],partialUpdate:true}:null;
+    }
+    function selectedActionRow(selection,params) { return selection?.rows.find(row=>String(selection.kind==='meal'?planIdentity(row):row.id)===String(params[selection.key])); }
+    function actionRowValue(selection,row,name) { const value=selection.kind==='meal'?planValue(row,name):first(row,[name]);return ['enabled','enableAudio'].includes(name)?bool(value):value; }
+    function changedActionParams(selection,params) {
+      if(!selection?.partialUpdate)return params;
+      const row=selectedActionRow(selection,params);if(!row){if(selection.kind==='period'&&params.periodId===-1)return params;throw new Error('Choose an existing schedule before saving.');}
+      const changed={[selection.key]:params[selection.key]};
+      for(const [name,value] of Object.entries(params)){if(name===selection.key)continue;let original=actionRowValue(selection,row,name);if(name==='label'&&original===null)original='';if(JSON.stringify(value)!==JSON.stringify(original))changed[name]=value;}
+      if(Object.keys(changed).length===1)throw new Error(selection.kind==='meal'?'Change a plan setting before saving.':'Change a time or setting before saving.');return changed;
+    }
+    function setActionFieldValue(entry,value) {
+      const {type,input}=entry;entry.unknown=value===null||value===undefined;
+      if(type==='boolean'){const parsed=bool(value);input.checked=parsed===true;input.indeterminate=parsed===null;}
+      else if(type==='days'){entry.unknown=!Array.isArray(value);input.forEach(box=>box.checked=Array.isArray(value)&&value.includes(Number(box.value)));}
+      else if(type==='select'){const options=JSON.parse(input.dataset.options);const at=entry.unknown?-1:options.findIndex(option=>String(option.value)===String(value));if(at<0&&!Array.from(input.options).some(option=>option.value==='')){const prompt=el('option','','Choose…');prompt.value='';input.prepend(prompt);}input.value=at<0?'':String(at);}
+      else input.value=entry.unknown?'':String(value);
+    }
+    function planTotalPreview(catalog,action,params) {
+      if(!['plan_add','plan_update','plan_delete','plan_enabled'].includes(action.id))return null;
+      const raw=Array.isArray(catalog.plans)?catalog.plans:[];const plans=raw.map(plan=>({id:planIdentity(plan),enabled:bool(planValue(plan,'enabled')),portions:planValue(plan,'portions'),repeatDays:planValue(plan,'repeatDays')}));
+      function total(items){let weekly=0,once=0;let daily=true;for(const plan of items){if(plan.enabled===null)return null;if(!plan.enabled)continue;if(!finite(plan.portions)||Number(plan.portions)<0||!Array.isArray(plan.repeatDays)||plan.repeatDays.some(d=>!Number.isInteger(d)||d<1||d>7))return null;const days=new Set(plan.repeatDays);if(!days.size){once+=Number(plan.portions);continue;}weekly+=Number(plan.portions)*days.size;if(days.size!==7)daily=false;}return {weekly,daily,once};}
+      const before=total(plans);if(!before)return null;let after=plans.map(p=>({...p}));
+      if(action.id==='plan_add'){after.push({id:'new',enabled:true,portions:params.portions,repeatDays:params.repeatDays});}
+      else {const at=after.findIndex(p=>String(p.id)===String(params.planId));if(at<0)return null;if(action.id==='plan_delete')after.splice(at,1);else for(const name of ['enabled','portions','repeatDays'])if(params[name]!==undefined)after[at][name]=params[name];}
+      const next=total(after);if(!next)return null;const daily=before.daily&&next.daily;const a=daily?before.weekly/7:before.weekly,b=daily?next.weekly/7:next.weekly;return {label:daily?'Daily recurring total':'Weekly recurring total',text:a.toLocaleString('en-US',{maximumFractionDigits:2})+' → '+b.toLocaleString('en-US',{maximumFractionDigits:2})+' device portions'+(before.once||next.once?' · One-time plans: '+before.once+' → '+next.once+' portions':'')};
+    }
+    async function openActionSheet(provider,index,catalog,action) {
+      if(provider==='airpet'&&airpetControlBusy()){toast('Wait for the current machine request to finish.');return;}
+      if(action.enabled===false){toast(action.unavailableReason||action.disabledReason||'Refresh the device state to use this control.');return;}
+      const body=openSheet(scalar(action.label,action.id),scalar(catalog.device?.name,'Device'));body.append(el('p','loading-text','Checking current settings…'));const version=sheetVersion;
+      try {
+        const fresh=await controlCatalog(provider,index,provider==='airpet'&&action.kind==='command');
+        if(!$('control-sheet').open||version!==sheetVersion)return;
+        if(provider==='airpet')renderAirpetControls(fresh);
+        const current=fresh.actions.find(item=>item.id===action.id);
+        if(!current||current.enabled===false||(provider==='airpet'&&current.kind==='command'&&fresh.state?.verified!==true)){
+          body.replaceChildren(el('p','error-box',current?.unavailableReason||current?.disabledReason||fresh.liveStateError||'This action is not available in the current device state.'));return;
+        }
+        renderActionSheet(provider,index,fresh,current);
+      }catch(error){if(version===sheetVersion&&$('control-sheet').open)body.replaceChildren(el('p','error-box',error.message));}
+    }
+    function renderActionSheet(provider,index,catalog,action) {
+      if(action.enabled===false){toast(action.unavailableReason||action.disabledReason||'Refresh the device state to use this control.');return;}
+      const body=openSheet(scalar(action.label,action.id),scalar(catalog.device?.name,'Device'));
+      if(action.description)body.append(el('p','sheet-description',String(action.description).slice(0,800)));
+      const form=el('form');body.append(form);const fields=Array.isArray(action.fields)?action.fields:[];const inputs=new Map();
+      const selection=actionSelection(provider,catalog,action);const isUpdate=selection?.partialUpdate===true;const fieldGroup=el('div');form.append(fieldGroup);
+      for(const field of fields){const type=field.type||'text';const label=el(type==='days'?'div':'label','field'+(type==='boolean'?' field-inline':''));const title=el('span','field-title',field.label||field.name);label.append(title);let input;const value=field.value;
+        if(type==='boolean'){const toggle=el('span','switch');input=el('input');input.type='checkbox';input.checked=value===true||value===1;if(value===undefined||value===null)input.indeterminate=true;input.setAttribute('aria-label',field.label||field.name);toggle.append(input,el('span','switch-track'));label.append(toggle);}
+        else if(type==='days'){const days=el('span','weekday-picker');input=[];['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach((day,i)=>{const option=el('label');const box=el('input');box.type='checkbox';box.value=String(i+1);box.checked=Array.isArray(value)&&value.includes(i+1);box.setAttribute('aria-label',day);option.append(box,el('span','',day.slice(0,1)));days.append(option);input.push(box);});label.append(days,el('span','field-help','All days off creates a one-time meal.'));}
+        else if(type==='select'){input=el('select');input.setAttribute('aria-label',field.label||field.name);const options=normalizeOptions(field);const currentIndex=value===undefined||value===null?-1:options.findIndex(option=>String(option.value)===String(value));if(currentIndex<0){const prompt=el('option','','Choose…');prompt.value='';input.append(prompt);}options.forEach((option,i)=>{const node=el('option','',option.label);node.value=String(i);node.selected=i===currentIndex;input.append(node);});input.value=currentIndex<0?'':String(currentIndex);input.dataset.options=JSON.stringify(options);input.required=field.required!==false;label.append(input);}
+        else {input=el('input');input.type=type==='number'?'number':type==='time'?'time':'text';input.setAttribute('aria-label',field.label||field.name);if(value!==undefined&&value!==null)input.value=String(value);if(field.min!==undefined)input.min=String(field.min);if(field.max!==undefined)input.max=String(field.max);if(field.step!==undefined)input.step=String(field.step);if(field.maxLength!==undefined)input.maxLength=Number(field.maxLength);if(field.pattern)input.pattern=field.pattern;if(field.placeholder)input.placeholder=field.placeholder;input.required=field.required===true||(!isUpdate&&field.required!==false&&!['label','enableAudio'].includes(field.name));label.append(input);}
+        if(field.help||field.description)label.append(el('span','field-help',String(field.help||field.description)));fieldGroup.append(label);inputs.set(field.name,{field,type,input,required:type==='boolean'?field.required===true:Boolean(input.required),unknown:type==='days'&&!Array.isArray(value)});
+      }
+      const clockLabel=scheduleClockLabel(provider,index,catalog);
+      if(clockLabel&&(actionControlKind(action)==='schedule'||fields.some(field=>field.type==='time')))form.append(el('p','helper',clockLabel));
+      const preview=el('div','confirmation');preview.hidden=true;form.append(preview);
+      if(action.confirmation){const confirmation=el('div','confirmation');confirmation.append(el('strong','','Before you continue'),el('span','',typeof action.confirmation==='string'?action.confirmation:'Review this action before sending it to your device.'));form.append(confirmation);}
+      const feedback=el('p','sheet-feedback');feedback.hidden=true;feedback.setAttribute('role','status');form.append(feedback);
+      const footer=el('div','sheet-footer');const destructive=['plan_delete','delete_cleaning_schedule'].includes(action.id);const submit=el('button','sheet-submit'+(destructive?' destructive':''));submit.type='submit';const cancel=el('button','sheet-cancel','Cancel');cancel.type='button';cancel.addEventListener('click',()=>$('control-sheet').close());footer.append(submit,cancel);form.append(footer);
+      let sending=false,finished=false;
+      function values(validate=true){const params={};for(const [name,{field,type,input,required,unknown}]of inputs){if(type==='boolean'){if(input.indeterminate){if(required&&validate)throw new Error('Choose a value for '+(field.label||name)+'.');continue;}params[name]=input.checked;}else if(type==='days'){if(unknown)continue;params[name]=input.filter(i=>i.checked).map(i=>Number(i.value));}else if(type==='select'){if(input.value===''){if(validate&&input.required)throw new Error('Choose '+(field.label||name).toLowerCase()+'.');continue;}params[name]=JSON.parse(input.dataset.options)[Number(input.value)]?.value;}else{const value=input.value.trim();if(!value){if(name==='label'){params[name]='';continue;}if(validate&&input.required)throw new Error('Enter '+(field.label||name).toLowerCase()+'.');continue;}params[name]=type==='number'?Number(value):value;if(validate&&type==='number'&&!Number.isFinite(params[name]))throw new Error('Enter a valid number.');}}return params;}
+      function fillSelection(){if(!selection)return;const params=values(false),row=selectedActionRow(selection,params),isNewPeriod=selection.kind==='period'&&params.periodId===-1;for(const[name,entry]of inputs){if(name===selection.key)continue;const value=action.id==='plan_today_enabled'&&name==='enabled'?null:row?actionRowValue(selection,row,name):isNewPeriod&&name==='enabled'?true:null;setActionFieldValue(entry,value);if(selection.kind==='period'&&['enabled','startTime','endTime'].includes(name)){entry.required=isNewPeriod||entry.field.required===true;if(entry.type!=='boolean')entry.input.required=entry.required;}}}
+      function updatePreview(){const params=values(false);const result=planTotalPreview(catalog,action,params);preview.hidden=!result;if(result)preview.replaceChildren(el('strong','',result.label),el('span','',result.text));submit.textContent=action.id==='manual_feed'&&finite(params.portions)?'Dispense '+params.portions+' '+(Number(params.portions)===1?'portion':'portions'):action.id==='plan_delete'?'Delete meal':action.id==='delete_cleaning_schedule'?'Delete cleaning time':action.kind==='command'||!fields.length||action.id==='add_cleaning_schedule'?scalar(action.label,'Confirm action'):'Save changes';}
+      if(selection&&inputs.has(selection.key)){inputs.get(selection.key).input.addEventListener('change',()=>{fillSelection();updatePreview();});fillSelection();}
+      form.addEventListener('input',event=>{for(const entry of inputs.values())if(entry.type==='days'&&entry.input.includes(event.target))entry.unknown=false;updatePreview();});form.addEventListener('change',updatePreview);updatePreview();
+      form.addEventListener('submit',async event=>{event.preventDefault();if(sending||finished)return;if(provider==='airpet'&&airpetControlBusy()){feedback.className='sheet-feedback';feedback.textContent='Wait for the current machine request to finish before sending this action.';feedback.hidden=false;return;}let params;try{params=changedActionParams(selection,values());}catch(error){feedback.className='sheet-feedback error';feedback.textContent=error.message;feedback.hidden=false;return;}
+        sending=true;sheetBusy=true;if(provider==='airpet'){airpetWriteBusy=true;syncAirpetControlAvailability();}let postRead=null;submit.disabled=true;submit.textContent='Sending…';submit.setAttribute('aria-busy','true');cancel.disabled=true;$('sheet-close').disabled=true;form.querySelectorAll('input,select').forEach(input=>input.disabled=true);feedback.hidden=false;feedback.className='sheet-feedback';feedback.textContent='Sending this action to '+scalar(catalog.device?.name,'your device')+'…';
+        const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),60000);
+        try {const response=await fetch('/api/control',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-Pet-Action':'1'},body:JSON.stringify({provider,device:index,deviceRef:catalog.device.ref,action:action.id,params,requestId:crypto.randomUUID(),confirmed:true}),signal:controller.signal});let result;try{result=await response.json();}catch{throw new Error('The response could not be read. Check the device state before trying this action again.');}
+          const successful=response.ok&&result.ok===true;feedback.className='sheet-feedback'+(!successful?' error':result.outcome==='confirmed'?' success':'');feedback.textContent=controlError(result,successful?'The device accepted the request. Check its state for the result.':'The device did not confirm this request.');if(result.outcome==='uncertain')feedback.textContent+=' Check the device state before sending this action again.';if(result.ok===true||result.accepted===true||result.outcome==='uncertain')postRead=refreshAfterAction(provider,index,action.id).catch(()=>{});
+        }catch(error){feedback.className='sheet-feedback error';feedback.textContent=error.name==='AbortError'?'The request timed out. Its result is unknown; check the device state before sending it again.':error.message||'The connection was interrupted. Check the device state before sending this action again.';postRead=refreshAfterAction(provider,index,action.id).catch(()=>{});}
+        finally{clearTimeout(timeout);if(provider==='airpet'){const release=()=>{airpetWriteBusy=false;syncAirpetControlAvailability();};if(postRead)postRead.finally(release);else release();}sending=false;finished=true;sheetBusy=false;$('sheet-close').disabled=false;submit.disabled=false;submit.removeAttribute('aria-busy');submit.type='button';submit.textContent='Close';submit.addEventListener('click',()=>$('control-sheet').close());cancel.hidden=true;}
+      });
+    }
+    async function refreshAfterAction(provider,index,action) {
+      try{const catalog=await controlCatalog(provider,index,provider==='airpet');if(provider==='airpet')renderAirpetControls(catalog);}catch{}
+      if(provider==='airpet'){const target=$('box-status');if(!target.hidden){const body=target.querySelector('.detail-body');if(body)try{await loadBoxStatus(body);}catch{}}}
+      else {const plans=$('feeder-'+index+'-plans');if(plans&&!plans.hidden){const body=plans.querySelector('.detail-body');if(body)try{await loadPlans(index,body);}catch{}}if(action==='manual_feed'){const history=$('feeder-'+index+'-history');if(history&&!history.hidden){const body=history.querySelector('.detail-body');if(body)try{await loadFeederHistory(index,body);}catch{}}}}
+    }
+    $('airpet-connect-controls').addEventListener('click',()=>refreshAirpetControls(true));
+    $('control-sheet').addEventListener('cancel',event=>{if(sheetBusy)event.preventDefault();});
+    $('control-sheet').addEventListener('click',event=>{const dialog=$('control-sheet');if(sheetBusy||event.target!==dialog)return;const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();});
+    updateHomeDate();
+    document.querySelectorAll('.dock a').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('.dock a').forEach(item=>item.removeAttribute('aria-current'));link.setAttribute('aria-current','location');}));
+    $('sheet-close').addEventListener('click',()=>$('control-sheet').close());
+    $('refresh').addEventListener('click',refreshOverview);
+    $('profiles-button').addEventListener('click',loadProfiles);
+    setupDetail($('box-status-button'),$('box-status'),'Box status',loadBoxStatus);
+    setupDetail($('box-records-button'),$('box-records'),'Recent litter-box activity',loadBoxVisits);
+    window.CatMonitorBridge={getSnapshot:()=>({airpet:state.airpet,petlibro:state.petlibro,profiles:state.profiles,visits:state.visits,controls:Array.from(state.controls.values())}),openDeviceControls,openActionSheet,controlCatalog,toast,setTimezone:applyActivityTimezone};
+    $('activity-timezone').textContent='Activity times: '+TZ.replaceAll('_',' ');
+    refreshOverview();
+  </script>
+  <script type="module" src="/catmonitor.js"></script>
+</body>
+</html>

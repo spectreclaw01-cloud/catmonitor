@@ -1,2 +1,85 @@
-# catmonitor
-CatMonitor · Food/Poop Weight Control. Private smart feeder and litter care dashboard with body-condition-aware diet planning and predictive maintenance.
+# CatMonitor · Food/Poop Weight Control
+
+A private household dashboard for connected PETLIBRO RFID feeders and AIR PET litter boxes. CatMonitor combines device controls, owner-entered body measurements, measured weight trends, calorie and portion planning, and predictive maintenance reminders.
+
+## Included
+
+* iOS-style responsive cards and action sheets, with explicit Light, Night and System appearance. Night is the initial default and the selection is remembered.
+* Live device summaries, feeding plans, activity history, litter-box state and supported physical/settings controls.
+* Individual cat profiles with body condition, chest, abdomen, body length, hindlimb length, medical context, measured weights and preferred display units.
+* A transparent calorie-budget and meal calculator using measured food energy density and feeder calibration. Wet food and treats are included in the budget.
+* Optional import of vendor-identified litter-box weight events after the owner confirms units and provides a recent manual scale baseline. Unknown visits are never assigned from weight alone.
+* Private persistent profiles, observations and maintenance logs with conditional writes to prevent one session overwriting another.
+* Advance food-refill, waste-drawer, cleaning, litter-change and replacement reminders, with confidence and evidence displayed.
+* An external hourly ChatGPT/Gmail monitor workflow for the owner's authorized maintenance alerts.
+
+## How food planning works
+
+Body measurements are recorded as context; they do not determine an ideal body weight by themselves. The calculator uses current measured weight, body condition, a working target, verified food calories, all daily extras, and weighed grams per feeder portion. It translates a clinician-entered calorie budget or a logged current intake into whole feeder portions plus any separately weighed remainder.
+
+A meal-frequency choice divides the daily budget rather than increasing it. The dashboard shows the proposed times and amounts before an owner changes the feeder plan. No food is automatically reduced because a cat visits the litter box, and no medical inference labels a machine visit as stool or urine.
+
+The trend model requires multiple days of consistent measurements. Medical/urinary history, reduced appetite, excessive loss, uncertain calibration or missing data restrict or block new recommendations. Clinical references and product-specific bounds are documented in [the diet model](docs/diet-model.md). The software is a planning aid, not a diagnosis or a substitute for an individualized veterinary feeding plan.
+
+## Maintenance learning
+
+Log an actual refill, emptied drawer, full litter change, clean or supply replacement. Enter measured food remaining and portion mass if available. The model learns complete warning/service cycles and uses current feeding schedules and bounded telemetry where supported. It marks insufficient data as learning instead of manufacturing a remaining level or deadline. See [the maintenance model](docs/maintenance-model.md).
+
+Maintenance completion logs do not physically move a machine or silently reset its vendor counters. Device operations remain separate, explicit controls. Alerts distinguish an estimated advance notice from a current vendor warning.
+
+## Local development
+
+Use Node.js 22 or later:
+
+```sh
+npm ci
+npm test
+```
+
+Deploy the static root assets, `api/`, `lib/`, `package.json`, `package-lock.json` and `vercel.json` together. Keep production behind an authentication boundary. The existing Vercel deployment uses Vercel Authentication; do not expose a device-control installation publicly without equivalent authentication and authorization.
+
+Required vendor protocol configuration also lives outside source: `AIRPET_APP_KEY`, `AIRPET_APP_ID`, `AIRPET_PRODUCT_ID`, and `PETLIBRO_APP_SN`. Supply values from a legitimately configured vendor client; the repository does not distribute signing material.
+
+Configure credentials only in the deployment provider's secret settings. No environment file, credential, owner identifier, live verification payload, private runtime data or device serial is included in this repository. Do not commit such files later.
+
+### Deployment configuration names
+
+| Setting | Purpose |
+| --- | --- |
+| `PETLIBRO_EMAIL`, `PETLIBRO_PASSWORD` | Shared feeder-account credentials; server only |
+| `AIRPET_EMAIL`, `AIRPET_PASSWORD` | Shared litter-box account credentials; server only; preserve entered capitalization |
+| `AIRPET_APP_KEY`, `AIRPET_APP_ID`, `AIRPET_PRODUCT_ID` | Server-only vendor protocol configuration |
+| `PETLIBRO_APP_SN` | Server-only vendor client identity |
+| `AIRPET_COUNTRY` | Exact signup country; US is the adapter default |
+| `AIRPET_INSTALLATION_ID` | Stable installation identifier, configured outside the repository |
+| `AIRPET_AUTH_PAUSED` | Stop authentication attempts during a provider lockout |
+| `BLOB_READ_WRITE_TOKEN` or the platform's Blob OIDC connection | A connected **private** Blob store for household data |
+| `CATMONITOR_NAMESPACE` | Optional cache namespace when the platform project ID is unavailable |
+| `CATMONITOR_EXTERNAL_MONITOR_ENABLED` | Set to true only after the owner's external notification monitor is configured |
+
+Variable names are documented here; their values are never source files. The app keeps account sessions on the server. A device reference is a runtime selector, not an authentication credential.
+
+## Routes
+
+| Route | Behavior |
+| --- | --- |
+| `/` | CatMonitor dashboard |
+| `GET /api/control?provider=petlibro&view=summary` | Feeder connection and device summary |
+| `GET /api/control?provider=airpet&view=summary` | Litter-box connection and device summary |
+| `GET /api/control?provider=...&device=0` | Selected device's supported controls and current settings |
+| `GET /api/control?provider=airpet&device=0&live=1` | Bounded live state query, without a motion command |
+| `POST /api/control` | Explicitly confirmed, validated same-origin device action |
+| `GET /api/catmonitor` | Saved profiles/history, calculated plans and maintenance forecasts |
+| `GET /api/catmonitor?refresh=1` | Refresh bounded telemetry and save observations; no physical action |
+| `GET /api/catmonitor?view=alerts&refresh=1` | Private forecast/alert feed for the authorized monitor |
+| `POST /api/catmonitor` | Save a profile, dated weight, actual maintenance event or preferences |
+
+The old `/api/check` and `/api/airpet` GET routes redirect to the shared device entry point. `POST /api/catmonitor` requires `X-Catmonitor-Action: 1`, JSON, the current revision and a same-origin request. Saves support stable record IDs and optional request IDs; clients do not automatically retry a timed-out mutation.
+
+## Notifications and boundaries
+
+Follow [the notification-monitor runbook](docs/notification-monitor.md) to configure an authorized external hourly monitor. The dashboard alone does not send email. The connected Gmail account is the destination; addresses and task identifiers are not embedded in source. The owner's email and in-app switches can independently pause future messages.
+
+All vendor actions are allowlisted. Accepted delivery, confirmed state and uncertain outcomes are distinct. Physical operations are not deployment smoke tests. Firmware installation, device removal, factory reset, sensor disabling, RFID rebinding and unverified emptying commands are not exposed. See [device-control scope](docs/device-controls.md).
+
+The integration uses independently documented vendor protocols, not an official vendor partnership. Provider interfaces can change. The tests cover protocol frames, state eligibility, read-only session recovery, action serialization, persistent-write conflicts, forecast behavior and diet-calculation safeguards.
