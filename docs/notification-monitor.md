@@ -23,3 +23,7 @@ The dashboard reports monitor configuration and observed refresh times. It does 
 New installations begin in a learning state unless the owner supplies a measured food amount, service interval or valid service history. A binary low-food sensor does not measure grams remaining. A litter visit does not establish stool versus urine. Vendor warnings remain visible even when predictive evidence is insufficient.
 
 Do not use maintenance polling as a real-time medical alarm or as evidence that a cat has urinated. Calorie calculations and feeding-plan changes are separate from notification delivery.
+
+## Per-reminder silence
+
+The alert endpoint already excludes reminders whose persisted `alertsMuted` setting is true. Continue to process only the returned eligible alerts; do not rebuild a notification from a visible maintenance card. A muted desiccant reminder remains visible on the dashboard with its true vendor status. An already delivered message is not recalled.

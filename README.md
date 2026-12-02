@@ -7,12 +7,12 @@ A private household dashboard for connected PETLIBRO RFID feeders and AIR PET li
 * iOS-style responsive cards and action sheets, with explicit Light, Night and System appearance. Night is the initial default and the selection is remembered.
 * Live device summaries, feeding plans, activity history, litter-box state and supported physical/settings controls.
 * Individual cat profiles with editable, dated chest, abdomen, body length, hindlimb length, body-condition and weight history. Progress shows changes since the previous measurement and baseline; corrections retain the original record.
-* A transparent calorie-budget and meal calculator using measured food energy density and feeder calibration. Wet food and treats are included in the budget.
+* A transparent calorie-budget and meal calculator using measured food energy density and feeder calibration. Named foods, label links, can size, fractional-can servings and wet-meal windows are editable; wet food and treats are included once in the budget.
 * Hold, Gentle, Standard and Clinician-guided diet policies with bounded reviews, plus meal count, timing windows and portion distribution. New supported measurements recalculate the proposal.
 * Optional import of vendor-identified litter-box weight events after the owner confirms units and provides a recent manual scale baseline. Unknown visits are never assigned from weight alone.
 * Per-cat observed bathroom visits, last visit and coverage context alongside body progress. Machine activity is not labeled as confirmed poop or urine.
 * Private persistent profiles, observations and maintenance logs with conditional writes to prevent one session overwriting another.
-* Advance food-refill, waste-drawer, cleaning, litter-change and replacement reminders, with confidence and evidence displayed.
+* Advance food-refill, waste-drawer, cleaning, litter-change and replacement reminders, with confidence and evidence displayed. Desiccant alerts have a persistent per-feeder silence/enable button; the actual reminder remains visible.
 * An external hourly ChatGPT/Gmail monitor workflow for the owner's authorized maintenance alerts.
 
 ## How food planning works
@@ -30,6 +30,10 @@ Add each new body measurement with its actual date. Existing measurements with a
 Log an actual refill, emptied drawer, full litter change, clean or supply replacement. Enter measured food remaining and portion mass if available. The model learns complete warning/service cycles and uses current feeding schedules and bounded telemetry where supported. It marks insufficient data as learning instead of manufacturing a remaining level or deadline. See [the maintenance model](docs/maintenance-model.md).
 
 Maintenance completion logs do not physically move a machine or silently reset its vendor counters. Device operations remain separate, explicit controls. Alerts distinguish an estimated advance notice from a current vendor warning.
+
+## Research basis
+
+The [searchable evidence library](research.html) and [research synthesis](docs/research/synthesis.md) separate original studies, reviews and guidelines, record whether an abstract or full text was examined, and map findings to product decisions. Research review does not constitute veterinary accreditation or clinical validation of CatMonitor.
 
 ## Local development
 

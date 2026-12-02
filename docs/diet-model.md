@@ -306,3 +306,11 @@ An AAHA consumer article encountered during research used a monthly rate inconsi
 ## Verification
 
 Run `node --test test/diet.test.mjs`. The suite covers complete allocations, missing data, clinical-history gates for every intensity, fixed and bounded clinical budgets, mode-specific review timing, recent diet changes, rapid loss after an earlier plateau, appetite/muscle checks, noise, stale or invalid dates, nutrient-review boundaries, food subtraction, calibration variation, integer meal limits, windows crossing midnight, custom timing, unchanged total calories across frequency changes, body measurements, raw/unassigned vendor observations, aliases, and input immutability. All data in these tests is synthetic.
+
+## Named food and can-serving records
+
+The application profile additionally retains `food.dryName`, `wetName`, `drySourceUrl`, `wetSourceUrl`, `wetCanGrams`, `wetKcalPerCan`, `wetCansPerDay`, `wetWindowStart` and `wetWindowEnd`. Product links must use HTTPS and contain no URL credentials. Meal-window strings use HH:mm in the household timezone and do not program a feeder.
+
+When both calories per can and cans per day are provided, the server derives `wetKcalPerDay` as their product, replacing any inconsistent submitted total. This supports a fractional can and prevents double counting: the diet engine receives only the resulting daily wet calories. If the per-can pair is incomplete, the legacy explicit daily wet-calorie field remains available. Can grams are descriptive serving data and never substitute for the calorie label. Unknown treats remain unknown, not zero.
+
+See [the research synthesis](research/synthesis.md) for the evidence map and the distinction between clinical findings and product review bounds.

@@ -171,3 +171,9 @@ The collector reuses the project's verified readers in `lib/petlibro.mjs` and `l
 Vendor histories are bounded. Requested limits and observed records do not prove completeness. Food estimates are therefore capped at low confidence for the inventory method. Repeated independent cycles or sufficiently observed counter trends can reach medium confidence, with their basis shown. No precise statistical confidence interval is fabricated.
 
 All tests use synthetic records or injected mock clients. Tests cover cold starts, repeated events, supply anchors/top-ups, warning cycles, counter resets, completed-work reconciliation, countdown drift, retention-stable cycle identity, safe telemetry normalization, and the collector's read-only contract. No new live collection or device mutation was performed as part of this implementation.
+
+## Muting a reminder
+
+`settings.maintenance.byDeviceRef[ref][type].alertsMuted` is an explicit Boolean. The model keeps the card, vendor status, countdown, due date, cycle key and completion history intact. The service excludes muted cards from its eligible alert feed, so the configured monitor suppresses both CatMonitor messages and email for that reminder. Other devices and maintenance types remain independent.
+
+The desiccant card exposes **Silence desiccant alerts** and **Enable desiccant alerts**. This is a durable household preference. It neither resets the vendor reminder nor records a replacement. It does not change PETLIBRO app notification settings or the feeder’s general sound setting. Re-enabling restores eligibility with the same cycle key; existing send deduplication still applies.
