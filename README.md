@@ -13,11 +13,11 @@ A private household dashboard for connected PETLIBRO RFID feeders and AIR PET li
 * Per-cat observed bathroom visits, last visit and coverage context alongside body progress. Machine activity is not labeled as confirmed poop or urine.
 * Private persistent profiles, observations and maintenance logs with conditional writes to prevent one session overwriting another.
 * Advance food-refill, waste-drawer, cleaning, litter-change and replacement reminders, with confidence and evidence displayed. Desiccant alerts have a persistent per-feeder silence/enable button; the actual reminder remains visible.
-* An external hourly ChatGPT/Gmail monitor workflow for the owner's authorized maintenance alerts.
+* A private hourly Vercel scheduled worker for telemetry refresh, plus the existing ChatGPT/Gmail workflow for authorized maintenance emails.
 
 ## Dashboard appearance
 
-The home page keeps cat profiles, meals, litter-box controls and care reminders together. Detailed food information, cleaning schedules and device settings expand on request. Daily summaries use the saved household data; an unrecorded weight or an incomplete forecast stays visibly incomplete. Appearance changes do not alter device schedules, calorie calculations, health restrictions or maintenance settings.
+The home page keeps cat profiles, meals, litter-box controls and care reminders together. Detailed food information, cleaning schedules and device settings expand on request. Daily summaries use the saved household data. Weight records distinguish dated weigh-ins from app or screenshot references, so an existing reference remains visible without becoming a new measurement. References preserve their reported date and known unit; unknown vendor units remain explicit. An incomplete forecast stays visibly incomplete. Appearance changes do not alter device schedules, calorie calculations, health restrictions or maintenance settings.
 
 The theme lives in `dashboard-theme.css`, loaded after the base styles. The illustrations are local SVG markup, so the dashboard does not need external images or font services. Keyboard focus, reduced-motion preferences and the existing action confirmations are retained.
 
@@ -42,6 +42,14 @@ Maintenance completion logs do not physically move a machine or silently reset i
 ## Research basis
 
 The [searchable evidence library](research.html) and [research synthesis](docs/research/synthesis.md) separate original studies, reviews and guidelines, record whether an abstract or full text was examined, and map findings to product decisions. Research review does not constitute veterinary accreditation or clinical validation of CatMonitor.
+
+## Direct access and hosting
+
+The dashboard and APIs run on Vercel, with household records in private Vercel Blob storage. Opening the dashboard, reading saved data and using its supported controls do not require an active ChatGPT conversation. Device connectivity still depends on the respective vendor services.
+
+The custom address `https://cat.terraforjada.com` is attached to the hosting project with authentication enabled for all deployments. DNS and end-to-end access verification are still pending; use the current protected deployment until those checks succeed. Before attaching a custom production domain, set Vercel Authentication to **All Deployments** (`ssoProtection.deploymentType: "all"`), not **Standard Protection** / `all_except_custom_domains`. The API relies on this authentication boundary; same-origin action checks do not replace it. Vercel made [production authentication free on every plan in September 2026](https://vercel.com/changelog/protect-production-deployments-for-free-on-every-plan).
+
+Verify that anonymous page and API requests are blocked, signed-in dashboard reads work, and the existing authorized monitor can still read the private alert feed. Do not place authentication bypass tokens in source or public links.
 
 ## Local development
 
@@ -92,9 +100,15 @@ Variable names are documented here; their values are never source files. The app
 
 The old `/api/check` and `/api/airpet` GET routes redirect to the shared device entry point. `POST /api/catmonitor` requires `X-Catmonitor-Action: 1`, JSON, the current revision and a same-origin request. Saves support stable record IDs and optional request IDs; clients do not automatically retry a timed-out mutation.
 
+## Background telemetry refresh
+
+`api/monitor.mjs` uses a private Vercel Schedules trigger and calls the existing telemetry reader hourly. It has no public HTTP route and does not operate devices or send email. A conditional private-storage lease coordinates scheduled invocations, and bounded execution receipts prevent duplicate runs. Interactive and external-monitor refreshes retain their separate freshness check.
+
+After deploying, verify the schedule and its execution history in Vercel. The official [Schedules CLI](https://vercel.com/docs/cli/schedules) supports `vercel schedules inspect catmonitor-refresh --json`, `vercel schedules invoke catmonitor-refresh`, and `vercel schedules executions list catmonitor-refresh --since 1h --json`. A successful build alone is not proof of a completed refresh.
+
 ## Notifications and boundaries
 
-Follow [the notification-monitor runbook](docs/notification-monitor.md) to configure an authorized external hourly monitor. The dashboard alone does not send email. The connected Gmail account is the destination; addresses and task identifiers are not embedded in source. The owner's email and in-app switches can independently pause future messages.
+Follow [the notification-monitor runbook](docs/notification-monitor.md) to configure an authorized external hourly monitor. Background email currently depends on the ChatGPT/Gmail monitor; the Vercel dashboard alone does not send email. A custom domain does not remove that dependency. The connected Gmail account is the destination; addresses and task identifiers are not embedded in source. The owner's email and in-app switches can independently pause future messages.
 
 All vendor actions are allowlisted. Accepted delivery, confirmed state and uncertain outcomes are distinct. Physical operations are not deployment smoke tests. Firmware installation, device removal, factory reset, sensor disabling, RFID rebinding and unverified emptying commands are not exposed. See [device-control scope](docs/device-controls.md).
 

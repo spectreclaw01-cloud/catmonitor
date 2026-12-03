@@ -1,1 +1,22 @@
-{"functions":{"api/*.mjs":{"maxDuration":60}}}
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/monitor.mjs": {
+      "maxDuration": 60,
+      "experimentalTriggers": [
+        {
+          "type": "schedule/v1beta"
+        }
+      ]
+    },
+    "api/*.mjs": {
+      "maxDuration": 60
+    }
+  },
+  "schedules": {
+    "catmonitor-refresh": {
+      "schedule": "6 * * * *",
+      "function": "api/monitor"
+    }
+  }
+}
