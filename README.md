@@ -2,6 +2,10 @@
 
 A private household dashboard for connected PETLIBRO RFID feeders and AIR PET litter boxes. CatMonitor combines device controls, owner-entered body measurements, measured weight trends, calorie and portion planning, and predictive maintenance reminders.
 
+## Private Google login release
+
+This revision adds application-level Google sign-in restricted to an exact private Gmail allowlist. The dashboard, data APIs and device controls require a verified household session; direct API calls cannot bypass the login page. Login configuration, approved addresses and session keys remain in deployment settings. The Google Web Client ID must be registered for the canonical origin before this revision is promoted to production. See [Google sign-in setup and release checks](docs/google-sign-in.md).
+
 ## Included
 
 * A cozy, cat-themed dashboard with native SVG illustrations, individual profile accents, an at-a-glance home summary, and responsive cards and action sheets. Light uses warm cream and sage; Night uses midnight navy and apricot. Light, Night and System appearance are explicit, with Night as the initial default and the selection remembered.
@@ -47,9 +51,9 @@ The [searchable evidence library](research.html) and [research synthesis](docs/r
 
 The dashboard and APIs run on Vercel, with household records in private Vercel Blob storage. Opening the dashboard, reading saved data and using its supported controls do not require an active ChatGPT conversation. Device connectivity still depends on the respective vendor services.
 
-The custom address is [cat.terraforjada.com](https://cat.terraforjada.com). Its Cloudflare CNAME routes to the Vercel project, with a managed HTTPS certificate and Vercel Authentication covering all deployments. DNS resolution, authenticated API reads, and anonymous access protection have been verified on this hostname. Before attaching a custom production domain, set Vercel Authentication to **All Deployments** (`ssoProtection.deploymentType: "all"`), not **Standard Protection** / `all_except_custom_domains`. The API relies on this authentication boundary; same-origin action checks do not replace it. Vercel made [production authentication free on every plan in September 2026](https://vercel.com/changelog/protect-production-deployments-for-free-on-every-plan).
+The custom address is [cat.terraforjada.com](https://cat.terraforjada.com). Its Cloudflare CNAME routes to the Vercel project, with a managed HTTPS certificate and Vercel Authentication covering all deployments. DNS resolution, authenticated API reads, and anonymous access protection have been verified on this hostname. Before attaching a custom production domain, set Vercel Authentication to **All Deployments** (`ssoProtection.deploymentType: "all"`), not **Standard Protection** / `all_except_custom_domains`. Keep that existing gate active during Google login configuration. This revision also verifies application sessions in its routing middleware and each HTTP API; same-origin action checks alone do not authenticate a caller. Vercel made [production authentication free on every plan in September 2026](https://vercel.com/changelog/protect-production-deployments-for-free-on-every-plan).
 
-Verify that anonymous page and API requests are blocked, signed-in dashboard reads work, and the existing authorized monitor can still read the private alert feed. Do not place authentication bypass tokens in source or public links.
+Before changing the platform gate, verify that anonymous page and API requests are blocked and that every approved account can use the dashboard after Google sign-in. The legacy connector email monitor cannot satisfy the new application-session boundary; its connection must be replaced or explicitly reported unavailable, never exempted from authentication. Do not place authentication bypass tokens in source or public links.
 
 ## Local development
 
@@ -60,7 +64,7 @@ npm ci
 npm test
 ```
 
-Deploy the static root assets, `api/`, `lib/`, `package.json`, `package-lock.json` and `vercel.json` together. Keep production behind an authentication boundary. The existing Vercel deployment uses Vercel Authentication; do not expose a device-control installation publicly without equivalent authentication and authorization.
+Deploy the static root assets, login files, `session.js`, `proxy.js`, `api/`, `lib/`, `package.json`, `package-lock.json` and `vercel.json` together. Keep production behind an authentication boundary. The existing Vercel deployment uses Vercel Authentication; do not expose a device-control installation publicly without equivalent authentication and authorization.
 
 Required vendor protocol configuration also lives outside source: `AIRPET_APP_KEY`, `AIRPET_APP_ID`, `AIRPET_PRODUCT_ID`, and `PETLIBRO_APP_SN`. Supply values from a legitimately configured vendor client; the repository does not distribute signing material.
 
@@ -70,6 +74,10 @@ Configure credentials only in the deployment provider's secret settings. No envi
 
 | Setting | Purpose |
 | --- | --- |
+| `CATMONITOR_GOOGLE_CLIENT_ID` | Google Web Client ID for identity-only sign-in |
+| `CATMONITOR_ALLOWED_EMAILS` | Exact comma-separated Gmail allowlist; private deployment setting |
+| `CATMONITOR_SESSION_SECRET` | At least 32 random bytes encoded as base64url; secret signing key |
+| `CATMONITOR_AUTH_ORIGIN` | Exact canonical HTTPS origin for login and session checks |
 | `PETLIBRO_EMAIL`, `PETLIBRO_PASSWORD` | Shared feeder-account credentials; server only |
 | `AIRPET_EMAIL`, `AIRPET_PASSWORD` | Shared litter-box account credentials; server only; preserve entered capitalization |
 | `AIRPET_APP_KEY`, `AIRPET_APP_ID`, `AIRPET_PRODUCT_ID` | Server-only vendor protocol configuration |
@@ -87,7 +95,11 @@ Variable names are documented here; their values are never source files. The app
 
 | Route | Behavior |
 | --- | --- |
-| `/` | CatMonitor dashboard |
+| `/login.html` | Generic public Google sign-in page; no household information |
+| `GET /api/auth` | Existing session or fresh signed browser challenge |
+| `GET /api/auth?action=session` | Minimal session status; no challenge on an unsigned request |
+| `POST /api/auth` | Same-origin Google login or session-protected logout |
+| `/` | CatMonitor dashboard, requiring an approved household session |
 | `GET /api/control?provider=petlibro&view=summary` | Feeder connection and device summary |
 | `GET /api/control?provider=airpet&view=summary` | Litter-box connection and device summary |
 | `GET /api/control?provider=...&device=0` | Selected device's supported controls and current settings |
@@ -108,7 +120,7 @@ The production worker has completed a refresh with no provider errors. After fut
 
 ## Notifications and boundaries
 
-Follow [the notification-monitor runbook](docs/notification-monitor.md) to configure an authorized external hourly monitor. Background email currently depends on the ChatGPT/Gmail monitor; the Vercel dashboard alone does not send email. A custom domain does not remove that dependency. The connected Gmail account is the destination; addresses and task identifiers are not embedded in source. The owner's email and in-app switches can independently pause future messages.
+Follow [the notification-monitor runbook](docs/notification-monitor.md) to configure an authorized external hourly monitor. Background email currently depends on the ChatGPT/Gmail monitor; the Vercel dashboard alone does not send email. That connector has deployment authentication only and cannot read the new session-protected feed. This revision reports `private_connection_required` when that legacy monitor is enabled; do not claim email delivery works until a separately authenticated connection is implemented and verified. A custom domain does not remove that dependency. The connected Gmail account is the destination; addresses and task identifiers are not embedded in source. The owner's email and in-app switches can independently pause future messages.
 
 All vendor actions are allowlisted. Accepted delivery, confirmed state and uncertain outcomes are distinct. Physical operations are not deployment smoke tests. Firmware installation, device removal, factory reset, sensor disabling, RFID rebinding and unverified emptying commands are not exposed. See [device-control scope](docs/device-controls.md).
 

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" id="theme-color" content="#111b2a">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="icon" type="image/svg+xml" href="/assets/catmonitor-icon.svg">
+  <link rel="stylesheet" href="/login.css">
+  <script src="/login.js" defer></script>
+  <title>Welcome home · CatMonitor</title>
+</head>
+<body>
+  <div class="login-wrap">
+    <header class="topbar">
+      <div class="brand" aria-label="CatMonitor">
+        <img src="/assets/catmonitor-icon.svg" width="43" height="43" alt="">
+        <div><strong>CatMonitor</strong><span>Food, poop &amp; weight control</span></div>
+      </div>
+      <div class="theme-switch" role="group" aria-label="Appearance">
+        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-choice="night" aria-pressed="true">Night</button>
+        <button type="button" data-theme-choice="system" aria-pressed="false">System</button>
+      </div>
+    </header>
+
+    <main class="welcome-layout">
+      <section class="welcome-copy" aria-labelledby="welcome-heading">
+        <p class="eyebrow">A little care. Every day.</p>
+        <h1 id="welcome-heading">Their little world.<br><span>Your private space.</span></h1>
+        <p class="welcome-intro">Meals, little habits, and growing together.<br>All your cat care, close to home.</p>
+        <svg class="home-scene" viewBox="0 0 460 230" aria-hidden="true">
+          <ellipse class="scene-halo" cx="231" cy="111" rx="132" ry="104"/>
+          <path class="scene-moon" d="M340 24a19 19 0 1 0 21 26 20 20 0 0 1-21-26Z"/>
+          <g class="scene-stars"><path d="M109 38v9m-4.5-4.5h9M370 98v8m-4-4h8M296 18v7m-3.5-3.5h7M78 94v6m-3-3h6"/></g>
+          <ellipse class="scene-shadow" cx="240" cy="209" rx="157" ry="10"/>
+          <rect class="scene-cushion" x="123" y="184" width="236" height="27" rx="13.5"/>
+          <path class="scene-cushion-detail" d="M137 198h207"/>
+          <g class="scene-sage-cat">
+            <path d="M248 178c-17-26-13-55 3-70l-4-37 26 18c11-3 18-2 26 1l24-20 1 37c20 21 24 48 5 69-18 20-62 22-81 2Z"/>
+            <path class="scene-cat-ear" d="m252 80 16 13-14 6Zm64 0-15 14 16 5Z"/>
+            <path class="scene-sage-tail" d="M298 183c44-2 42-40 18-43"/>
+            <g class="scene-features"><path d="m261 119 6 3 6-3m19 0 6 3 6-3m-25 12 4 3 4-3m-4 3v4m0 0-6 3m6-3 6 3m-35-8-10-2m10 8-10 2m63-8 9-2m-9 8 9 2"/></g>
+          </g>
+          <g class="scene-apricot-cat">
+            <ellipse cx="207" cy="167" rx="53" ry="29"/>
+            <path d="M139 160c-1-17 8-30 17-35l-1-29 22 15c10-2 17-1 24 3l22-14-4 31c9 10 11 22 5 33-12 24-72 23-85-4Z"/>
+            <path class="scene-cat-ear" d="m161 107 12 10-12 5Zm54 3-13 9 12 5Z"/>
+            <path class="scene-apricot-tail" d="M217 190c39 1 45-30 14-29"/>
+            <g class="scene-features"><path d="m154 142 6 3 6-3m22 0 6 3 6-3m-26 9 4 3 4-3m-4 3v3m0 0-6 3m6-3 6 3m-31-8-10-2m10 8-10 2m58-8 10-2m-10 8 10 2"/></g>
+          </g>
+          <path class="scene-heart" d="M224 69c-14-13-26 6-14 16l14 13 14-13c12-10 0-29-14-16Z"/>
+          <g class="scene-plant"><path d="M99 190v-59m0 26c-20-1-22-16-22-16 17-1 22 16 22 16Zm0-14c18-2 20-19 20-19-17 1-20 19-20 19Zm0-8c-16-4-17-20-17-20 16 3 17 20 17 20Z"/><path class="scene-pot" d="m84 183 5 24h21l5-24Z"/></g>
+        </svg>
+        <p class="scene-caption">Made for the little lives we love.</p>
+      </section>
+
+      <section class="login-card" aria-labelledby="login-heading">
+        <div class="privacy-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
+        </div>
+        <p class="eyebrow card-eyebrow">Your household only</p>
+        <h2 id="login-heading">Welcome home.</h2>
+        <p class="login-intro">Sign in with an approved Google account to open your dashboard.</p>
+
+        <div id="sign-in-controls" class="sign-in-controls" aria-busy="true">
+          <div id="google-button" class="google-button" hidden></div>
+          <p id="login-status" class="login-status" role="status" aria-live="polite">Preparing your private sign-in…</p>
+          <button id="login-retry" class="retry-button" type="button" hidden>Try again</button>
+        </div>
+
+        <div class="privacy-note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9S4 17 4 12V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg>
+          <p>Google sign-in only verifies your identity. CatMonitor does not access your Gmail inbox.</p>
+        </div>
+        <noscript><p class="no-script">JavaScript is needed for Google sign-in. Your dashboard stays private until you sign in.</p></noscript>
+      </section>
+    </main>
+    <footer class="page-footer">A cozy place for your crew. A private place for their care.</footer>
+  </div>
+</body>
+</html>
