@@ -47,7 +47,7 @@ The [searchable evidence library](research.html) and [research synthesis](docs/r
 
 The dashboard and APIs run on Vercel, with household records in private Vercel Blob storage. Opening the dashboard, reading saved data and using its supported controls do not require an active ChatGPT conversation. Device connectivity still depends on the respective vendor services.
 
-The custom address `https://cat.terraforjada.com` is attached to the hosting project with authentication enabled for all deployments. DNS and end-to-end access verification are still pending; use the current protected deployment until those checks succeed. Before attaching a custom production domain, set Vercel Authentication to **All Deployments** (`ssoProtection.deploymentType: "all"`), not **Standard Protection** / `all_except_custom_domains`. The API relies on this authentication boundary; same-origin action checks do not replace it. Vercel made [production authentication free on every plan in September 2026](https://vercel.com/changelog/protect-production-deployments-for-free-on-every-plan).
+The custom address is [cat.terraforjada.com](https://cat.terraforjada.com). Its Cloudflare CNAME routes to the Vercel project, with a managed HTTPS certificate and Vercel Authentication covering all deployments. DNS resolution, authenticated API reads, and anonymous access protection have been verified on this hostname. Before attaching a custom production domain, set Vercel Authentication to **All Deployments** (`ssoProtection.deploymentType: "all"`), not **Standard Protection** / `all_except_custom_domains`. The API relies on this authentication boundary; same-origin action checks do not replace it. Vercel made [production authentication free on every plan in September 2026](https://vercel.com/changelog/protect-production-deployments-for-free-on-every-plan).
 
 Verify that anonymous page and API requests are blocked, signed-in dashboard reads work, and the existing authorized monitor can still read the private alert feed. Do not place authentication bypass tokens in source or public links.
 
@@ -104,7 +104,7 @@ The old `/api/check` and `/api/airpet` GET routes redirect to the shared device 
 
 `api/monitor.mjs` uses a private Vercel Schedules trigger and calls the existing telemetry reader hourly. It has no public HTTP route and does not operate devices or send email. A conditional private-storage lease coordinates scheduled invocations, and bounded execution receipts prevent duplicate runs. Interactive and external-monitor refreshes retain their separate freshness check.
 
-After deploying, verify the schedule and its execution history in Vercel. The official [Schedules CLI](https://vercel.com/docs/cli/schedules) supports `vercel schedules inspect catmonitor-refresh --json`, `vercel schedules invoke catmonitor-refresh`, and `vercel schedules executions list catmonitor-refresh --since 1h --json`. A successful build alone is not proof of a completed refresh.
+The production worker has completed a refresh with no provider errors. After future deployments, verify the schedule and its execution history in Vercel. The official [Schedules CLI](https://vercel.com/docs/cli/schedules) supports `vercel schedules inspect catmonitor-refresh --json`, `vercel schedules invoke catmonitor-refresh`, and `vercel schedules executions list catmonitor-refresh --since 1h --json`. A successful build alone is not proof of a completed refresh.
 
 ## Notifications and boundaries
 
