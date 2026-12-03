@@ -20,7 +20,7 @@ function element(hidden = false) {
 }
 
 async function setup(replies) {
-  const nodes = Object.fromEntries(['sign-in-controls', 'google-button', 'login-status', 'login-retry', 'theme-color'].map(id => [id, element(id === 'google-button' || id === 'login-retry')]));
+  const nodes = Object.fromEntries(['sign-in-controls', 'google-button', 'login-status', 'login-retry', 'theme-color', 'email-continue', 'login-intro', 'privacy-copy'].map(id => [id, element(id === 'google-button' || id === 'login-retry' || id === 'email-continue')]));
   const requests = [], redirects = [], storageWrites = [], initializations = [], renders = [];
   const window = {
     matchMedia: () => ({ matches: true, addEventListener() {} }),
@@ -96,4 +96,14 @@ test('an existing server-verified session opens home without initializing Google
   assert.deepEqual(f.redirects, ['/']);
   assert.equal(f.initializations.length, 0);
   assert.equal(f.requests.length, 1);
+});
+
+test('Cloudflare email-code mode offers its canonical entry without pretending to be Google OAuth', async () => {
+  const f = await setup([{ status: 401, body: { ok: false, authenticated: false, provider: 'cloudflare', loginUrl: '/' } }]);
+  assert.equal(f.initializations.length, 0);
+  assert.equal(f.nodes['google-button'].hidden, true);
+  assert.equal(f.nodes['email-continue'].hidden, false);
+  assert.match(f.nodes['login-intro'].textContent, /code will be sent/);
+  f.nodes['email-continue'].events.get('click')();
+  assert.deepEqual(f.redirects, ['/']);
 });

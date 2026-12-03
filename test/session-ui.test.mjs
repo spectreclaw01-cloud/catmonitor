@@ -109,3 +109,22 @@ test('both dashboard request helpers stop at HTTP 401 before reading a response 
     assert.deepEqual(f.redirects, ['/login.html']);
   }
 });
+
+test('Cloudflare logout uses only the same-origin Access logout path', async () => {
+  const f = setup([{ body: { ...signedIn(), provider: 'cloudflare' } }, { body: { ok: true, authenticated: false, redirectTo: '/cdn-cgi/access/logout' } }]);
+  await f.session.ready;
+  await f.nodes['session-sign-out'].events.get('click')();
+  assert.deepEqual(f.redirects, ['/cdn-cgi/access/logout']);
+  assert.equal(f.bodyCleared(), true);
+});
+
+test('Cloudflare session loss returns to the Access-protected root and rejects external logout redirects', async () => {
+  const expired = setup([{ status: 401, body: { ok: false, authenticated: false, provider: 'cloudflare', loginUrl: '/' } }]);
+  await expired.session.ready;
+  assert.deepEqual(expired.redirects, ['/']);
+  const invalid = setup([{ body: { ...signedIn(), provider: 'cloudflare' } }, { body: { ok: true, authenticated: false, redirectTo: 'https://untrusted.example' } }]);
+  await invalid.session.ready;
+  await invalid.nodes['session-sign-out'].events.get('click')();
+  assert.deepEqual(invalid.redirects, []);
+  assert.equal(invalid.nodes['private-dashboard'].hidden, true);
+});

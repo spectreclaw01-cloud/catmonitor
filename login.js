@@ -8,6 +8,7 @@
   const buttonHost = byId('google-button');
   const status = byId('login-status');
   const retry = byId('login-retry');
+  const emailContinue = byId('email-continue');
   const systemAppearance = window.matchMedia('(prefers-color-scheme: dark)');
   let googleReady = false;
   let signingIn = false;
@@ -155,6 +156,14 @@
         window.location.replace('/');
         return;
       }
+      if (body.provider === 'cloudflare' && body.loginUrl === '/') {
+        byId('login-intro').textContent = 'Continue with your approved Gmail address. A sign-in code will be sent to your inbox.';
+        byId('privacy-copy').textContent = 'A one-time code verifies your email address. CatMonitor does not access your Gmail inbox.';
+        emailContinue.hidden = false;
+        buttonHost.hidden = true;
+        setStatus('Only approved household email addresses can continue.');
+        return;
+      }
       if (!response.ok || body.ok !== true || body.configured !== true ||
           typeof body.googleClientId !== 'string' || !body.googleClientId ||
           typeof body.nonce !== 'string' || !body.nonce ||
@@ -165,6 +174,8 @@
         return;
       }
       csrfToken = body.csrfToken;
+      byId('login-intro').textContent = 'Sign in with an approved Google account to open your dashboard.';
+      byId('privacy-copy').textContent = 'Google sign-in only verifies your identity. CatMonitor does not access your Gmail inbox.';
       await loadGoogle();
       window.google.accounts.id.initialize({
         client_id: body.googleClientId,
@@ -190,5 +201,6 @@
 
   // A new page creates a fresh server challenge and never reuses an ID token.
   retry.addEventListener('click', () => window.location.reload());
+  emailContinue.addEventListener('click', () => window.location.replace('/'));
   prepareSignIn();
 })();

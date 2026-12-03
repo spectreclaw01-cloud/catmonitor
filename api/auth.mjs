@@ -29,6 +29,7 @@ export function createHandler({ access: guard = access } = {}) {
         if (action && action !== 'session') throw new AccessError('AUTH_INVALID_REQUEST', 'The sign-in request is invalid.', 400);
         const current = await guard.session(req);
         if (current) return res.status(200).json({ ok: true, configured: true, authenticated: true, ...current });
+        if (guard.config().provider === 'cloudflare') await guard.requireSession(req);
         if (action === 'session') return res.status(200).json({ ok: true, configured: true, authenticated: false });
         const challenge = await guard.challenge(req);
         res.setHeader('Set-Cookie', challenge.cookie);
@@ -47,7 +48,7 @@ export function createHandler({ access: guard = access } = {}) {
       if (body.action === 'logout') {
         const signedOut = await guard.logout(req, body);
         res.setHeader('Set-Cookie', signedOut.cookies);
-        return res.status(200).json({ ok: true, authenticated: false });
+        return res.status(200).json({ ok: true, authenticated: false, ...(signedOut.redirectTo ? { redirectTo: signedOut.redirectTo } : {}) });
       }
       throw new AccessError('AUTH_INVALID_REQUEST', 'The sign-in request is invalid.', 400);
     } catch (error) {

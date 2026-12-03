@@ -63,19 +63,20 @@
         </div>
         <p class="eyebrow card-eyebrow">Your household only</p>
         <h2 id="login-heading">Welcome home.</h2>
-        <p class="login-intro">Sign in with an approved Google account to open your dashboard.</p>
+        <p id="login-intro" class="login-intro">Sign in with an approved household account to open your dashboard.</p>
 
         <div id="sign-in-controls" class="sign-in-controls" aria-busy="true">
           <div id="google-button" class="google-button" hidden></div>
+          <button id="email-continue" class="retry-button" type="button" hidden>Continue with email</button>
           <p id="login-status" class="login-status" role="status" aria-live="polite">Preparing your private sign-in…</p>
           <button id="login-retry" class="retry-button" type="button" hidden>Try again</button>
         </div>
 
         <div class="privacy-note">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9S4 17 4 12V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg>
-          <p>Google sign-in only verifies your identity. CatMonitor does not access your Gmail inbox.</p>
+          <p id="privacy-copy">Private sign-in only verifies your identity. CatMonitor does not access your Gmail inbox.</p>
         </div>
-        <noscript><p class="no-script">JavaScript is needed for Google sign-in. Your dashboard stays private until you sign in.</p></noscript>
+        <noscript><p class="no-script">JavaScript is needed to open your dashboard. Your household data stays private until you sign in.</p></noscript>
       </section>
     </main>
     <footer class="page-footer">A cozy place for your crew. A private place for their care.</footer>

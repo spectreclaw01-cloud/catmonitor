@@ -5,7 +5,7 @@ import { access, accessError } from './lib/access.mjs';
 // a verified household session. The private schedule has no HTTP route.
 const PUBLIC_PATHS = new Set(['/login.html', '/login.js', '/login.css', '/assets/catmonitor-icon.svg', '/api/auth']);
 const privateHeaders = {
-  'Cache-Control': 'private, no-store', Vary: 'Cookie', 'X-Content-Type-Options': 'nosniff',
+  'Cache-Control': 'private, no-store', Vary: 'Cookie, Cf-Access-Jwt-Assertion', 'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin', 'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
   'X-Frame-Options': 'SAMEORIGIN',
   'Content-Security-Policy': "frame-ancestors 'self'; object-src 'none'; base-uri 'self'",

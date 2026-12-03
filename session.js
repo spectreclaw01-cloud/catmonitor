@@ -14,6 +14,7 @@
   let checking = null;
   let ready;
   let lastCheck = 0;
+  let provider = 'google';
   const sessionChannel = typeof window.BroadcastChannel === 'function' ? new window.BroadcastChannel('catmonitor.session') : null;
 
   function mask(message = 'Checking your private session…') {
@@ -30,7 +31,7 @@
     return error;
   }
 
-  function expire() {
+  function expire(destination = null) {
     if (leaving) return;
     leaving = true;
     authenticated = false;
@@ -42,7 +43,8 @@
     message.className = 'session-leaving';
     message.textContent = 'Opening your private sign-in…';
     document.body.replaceChildren(message);
-    window.location.replace('/login.html');
+    const target = provider === 'cloudflare' ? (destination === '/cdn-cgi/access/logout' ? destination : '/') : '/login.html';
+    window.location.replace(target);
   }
 
   function requireAuthenticated() {
@@ -76,8 +78,9 @@
     checking = (async () => {
       try {
         const response = await fetchAuth('/api/auth?action=session');
-        if (response.status === 401) { expire(); return false; }
         const body = await response.json();
+        if (body.provider === 'cloudflare') provider = 'cloudflare';
+        if (response.status === 401) { expire(); return false; }
         if (response.ok && body.ok === true && body.authenticated === false) { expire(); return false; }
         if (!response.ok || body.ok !== true || body.authenticated !== true || typeof body.csrfToken !== 'string' || !body.csrfToken) throw new Error('Session unavailable');
         if (leaving || signingOut) return false;
@@ -121,11 +124,12 @@
         headers: { 'Content-Type': 'application/json', 'X-CatMonitor-Action': 'logout' },
         body: JSON.stringify({ action: 'logout', csrfToken }),
       });
-      if (response.status === 401) { sessionChannel?.postMessage({ type: 'signed-out' }); expire(); return; }
+      if (response.status === 401) { sessionChannel?.postMessage({ type: 'signed-out' }); expire('/cdn-cgi/access/logout'); return; }
       const body = await response.json();
       if (!response.ok || body.ok !== true || body.authenticated !== false) throw new Error('Logout unconfirmed');
+      if (provider === 'cloudflare' && body.redirectTo !== '/cdn-cgi/access/logout') throw new Error('Logout unconfirmed');
       sessionChannel?.postMessage({ type: 'signed-out' });
-      expire();
+      expire(body.redirectTo);
     } catch {
       mask('Sign-out could not be confirmed. Your dashboard is hidden. Reconnect and try signing out again.');
       retry.textContent = 'Try signing out again';
@@ -158,7 +162,7 @@
     if (!leaving && !signingOut && Date.now() - lastCheck > 60000) ready = checkSession();
   });
   sessionChannel?.addEventListener('message', event => {
-    if (event.data?.type === 'signed-out') expire();
+    if (event.data?.type === 'signed-out') expire('/cdn-cgi/access/logout');
   });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible' && !leaving && !signingOut && Date.now() - lastCheck > 60000) ready = checkSession();
