@@ -1,2 +1,3 @@
 import { legacyReadRedirect } from '../lib/read-route.mjs';
-export default legacyReadRedirect('airpet');
+import { withSession } from '../lib/access.mjs';
+export default withSession(legacyReadRedirect('airpet'));

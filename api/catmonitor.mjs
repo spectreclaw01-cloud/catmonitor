@@ -1,9 +1,10 @@
 import { createCatmonitorService } from '../lib/catmonitor-service.mjs';
 import { StateError } from '../lib/catmonitor-store.mjs';
+import { withSession } from '../lib/access.mjs';
 
 export function createHandler({service=createCatmonitorService()}={}) {
   return async (req,res)=>{
-    res.setHeader('Cache-Control','private, no-store');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Vary','Origin');
+    res.setHeader('Cache-Control','private, no-store');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Vary','Cookie, Origin');
     try {
       if(req.method==='GET') {
         const query=new URL(req.url,'https://catmonitor.local').searchParams;
@@ -25,4 +26,4 @@ export function createHandler({service=createCatmonitorService()}={}) {
     }
   };
 }
-export default createHandler();
+export default withSession(createHandler());

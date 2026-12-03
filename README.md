@@ -2,6 +2,10 @@
 
 A private household dashboard for connected PETLIBRO RFID feeders and AIR PET litter boxes. CatMonitor combines device controls, owner-entered body measurements, measured weight trends, calorie and portion planning, and predictive maintenance reminders.
 
+## Private household sign-in
+
+The deployed authentication mode uses Cloudflare Access and a one-time code sent to an approved Gmail inbox. Access is restricted to the exact household email allowlist. This is email verification, not Google OAuth. The application independently verifies Cloudflare's signed identity token before returning household data or operating a device, so a direct origin request cannot bypass the access gate. Login settings, approved addresses, audiences and signing keys remain outside source. Optional Google Identity Services support is prepared but requires a real configured Google Web Client ID and separate verification before activation. See [private sign-in setup and verification](docs/google-sign-in.md).
+
 ## Included
 
 * A cozy, cat-themed dashboard with native SVG illustrations, individual profile accents, an at-a-glance home summary, and responsive cards and action sheets. Light uses warm cream and sage; Night uses midnight navy and apricot. Light, Night and System appearance are explicit, with Night as the initial default and the selection remembered.
@@ -13,7 +17,7 @@ A private household dashboard for connected PETLIBRO RFID feeders and AIR PET li
 * Per-cat observed bathroom visits, last visit and coverage context alongside body progress. Machine activity is not labeled as confirmed poop or urine.
 * Private persistent profiles, observations and maintenance logs with conditional writes to prevent one session overwriting another.
 * Advance food-refill, waste-drawer, cleaning, litter-change and replacement reminders, with confidence and evidence displayed. Desiccant alerts have a persistent per-feeder silence/enable button; the actual reminder remains visible.
-* A private hourly Vercel scheduled worker for telemetry refresh, plus the existing ChatGPT/Gmail workflow for authorized maintenance emails.
+* A private hourly Vercel scheduled worker for telemetry refresh, with the existing ChatGPT/Gmail care-alert workflow preserved through an authenticated compatibility feed. Telemetry refresh and email delivery have separate execution receipts.
 
 ## Dashboard appearance
 
@@ -47,9 +51,11 @@ The [searchable evidence library](research.html) and [research synthesis](docs/r
 
 The dashboard and APIs run on Vercel, with household records in private Vercel Blob storage. Opening the dashboard, reading saved data and using its supported controls do not require an active ChatGPT conversation. Device connectivity still depends on the respective vendor services.
 
-The custom address is [cat.terraforjada.com](https://cat.terraforjada.com). Its Cloudflare CNAME routes to the Vercel project, with a managed HTTPS certificate and Vercel Authentication covering all deployments. DNS resolution, authenticated API reads, and anonymous access protection have been verified on this hostname. Before attaching a custom production domain, set Vercel Authentication to **All Deployments** (`ssoProtection.deploymentType: "all"`), not **Standard Protection** / `all_except_custom_domains`. The API relies on this authentication boundary; same-origin action checks do not replace it. Vercel made [production authentication free on every plan in September 2026](https://vercel.com/changelog/protect-production-deployments-for-free-on-every-plan).
+The custom address is [cat.terraforjada.com](https://cat.terraforjada.com). Cloudflare proxies this hostname to the Vercel project and applies an Access policy to the entire site. The policy permits only exact approved email addresses, verified by an inbox code. The Vercel routing proxy and every public HTTP API also verify the signed Access identity, its issuer and application audience, its expiry, and the private email allowlist. Same-origin action checks alone do not authenticate a caller.
 
-Verify that anonymous page and API requests are blocked, signed-in dashboard reads work, and the existing authorized monitor can still read the private alert feed. Do not place authentication bypass tokens in source or public links.
+During setup, keep the existing Vercel Authentication gate on **All Deployments**. Once Cloudflare Access, DNS proxying and origin JWT checks are deployed and verified, the canonical custom domain may use the household Access gate while Vercel aliases and previews retain platform protection (`all_except_custom_domains`). Do not change this setting before origin validation is active. Verify that anonymous and forged-token requests remain blocked and that approved household accounts can complete email-code sign-in. Do not place authentication bypass tokens in source or public links.
+
+The existing email monitor uses the owner’s authenticated Vercel connector to read an immutable, platform-protected compatibility deployment. It does not receive an exemption from the new dashboard login. The compatibility target is configured in the private automation, not committed to source.
 
 ## Local development
 
@@ -60,7 +66,7 @@ npm ci
 npm test
 ```
 
-Deploy the static root assets, `api/`, `lib/`, `package.json`, `package-lock.json` and `vercel.json` together. Keep production behind an authentication boundary. The existing Vercel deployment uses Vercel Authentication; do not expose a device-control installation publicly without equivalent authentication and authorization.
+Deploy the static root assets, login files, `session.js`, `proxy.js`, `api/`, `lib/`, `package.json`, `package-lock.json` and `vercel.json` together. Keep production behind an authentication boundary. The existing Vercel deployment uses Vercel Authentication; do not expose a device-control installation publicly without equivalent authentication and authorization.
 
 Required vendor protocol configuration also lives outside source: `AIRPET_APP_KEY`, `AIRPET_APP_ID`, `AIRPET_PRODUCT_ID`, and `PETLIBRO_APP_SN`. Supply values from a legitimately configured vendor client; the repository does not distribute signing material.
 
@@ -70,6 +76,13 @@ Configure credentials only in the deployment provider's secret settings. No envi
 
 | Setting | Purpose |
 | --- | --- |
+| `CATMONITOR_AUTH_PROVIDER` | `cloudflare` for the deployed email-code gate; `google` for separately configured optional GIS mode |
+| `CATMONITOR_CF_TEAM_DOMAIN` | Cloudflare Access team hostname, without scheme; configured outside source |
+| `CATMONITOR_CF_AUDIENCE` | Exact Cloudflare Access application audience; configured outside source |
+| `CATMONITOR_GOOGLE_CLIENT_ID` | Optional Google Web Client ID; required only for Google mode |
+| `CATMONITOR_ALLOWED_EMAILS` | Exact comma-separated Gmail allowlist; private deployment setting |
+| `CATMONITOR_SESSION_SECRET` | At least 32 random bytes encoded as base64url; CSRF/session signing key |
+| `CATMONITOR_AUTH_ORIGIN` | Exact canonical HTTPS origin for login and session checks |
 | `PETLIBRO_EMAIL`, `PETLIBRO_PASSWORD` | Shared feeder-account credentials; server only |
 | `AIRPET_EMAIL`, `AIRPET_PASSWORD` | Shared litter-box account credentials; server only; preserve entered capitalization |
 | `AIRPET_APP_KEY`, `AIRPET_APP_ID`, `AIRPET_PRODUCT_ID` | Server-only vendor protocol configuration |
@@ -80,6 +93,7 @@ Configure credentials only in the deployment provider's secret settings. No envi
 | `BLOB_READ_WRITE_TOKEN` or the platform's Blob OIDC connection | A connected **private** Blob store for household data |
 | `CATMONITOR_NAMESPACE` | Optional cache namespace when the platform project ID is unavailable |
 | `CATMONITOR_EXTERNAL_MONITOR_ENABLED` | Set to true only after the owner's external notification monitor is configured |
+| `CATMONITOR_EXTERNAL_MONITOR_CHANNEL` | `vercel-protected-compatibility` only after verifying the owner-authenticated compatibility feed |
 
 Variable names are documented here; their values are never source files. The app keeps account sessions on the server. A device reference is a runtime selector, not an authentication credential.
 
@@ -87,7 +101,11 @@ Variable names are documented here; their values are never source files. The app
 
 | Route | Behavior |
 | --- | --- |
-| `/` | CatMonitor dashboard |
+| `/login.html` | Generic provider-aware sign-in page; no household information |
+| `GET /api/auth` | Verified Access session in Cloudflare mode; session or browser challenge in Google mode |
+| `GET /api/auth?action=session` | Minimal session status; no challenge on an unsigned request |
+| `POST /api/auth` | Session-protected logout; Google login only when Google mode is configured |
+| `/` | CatMonitor dashboard, requiring an approved household session |
 | `GET /api/control?provider=petlibro&view=summary` | Feeder connection and device summary |
 | `GET /api/control?provider=airpet&view=summary` | Litter-box connection and device summary |
 | `GET /api/control?provider=...&device=0` | Selected device's supported controls and current settings |
@@ -95,20 +113,24 @@ Variable names are documented here; their values are never source files. The app
 | `POST /api/control` | Explicitly confirmed, validated same-origin device action |
 | `GET /api/catmonitor` | Saved profiles/history, calculated plans and maintenance forecasts |
 | `GET /api/catmonitor?refresh=1` | Refresh bounded telemetry and save observations; no physical action |
-| `GET /api/catmonitor?view=alerts&refresh=1` | Private forecast/alert feed for the authorized monitor |
+| `GET /api/catmonitor?view=alerts` | Private forecast/alert feed; the compatibility monitor reads without triggering a refresh |
 | `POST /api/catmonitor` | Save a profile, dated body/weight measurement or correction, actual maintenance event or preferences |
 
 The old `/api/check` and `/api/airpet` GET routes redirect to the shared device entry point. `POST /api/catmonitor` requires `X-Catmonitor-Action: 1`, JSON, the current revision and a same-origin request. Saves support stable record IDs and optional request IDs; clients do not automatically retry a timed-out mutation.
 
 ## Background telemetry refresh
 
-`api/monitor.mjs` uses a private Vercel Schedules trigger and calls the existing telemetry reader hourly. It has no public HTTP route and does not operate devices or send email. A conditional private-storage lease coordinates scheduled invocations, and bounded execution receipts prevent duplicate runs. Interactive and external-monitor refreshes retain their separate freshness check.
+`api/monitor.mjs` uses a private Vercel Schedules trigger and calls the existing telemetry reader hourly. It has no public HTTP route and does not operate devices or send email. A conditional private-storage lease coordinates scheduled invocations, and bounded execution receipts prevent duplicate runs. Interactive refreshes retain their freshness check. The compatibility email monitor reads the saved alert feed without `refresh=1`; it does not create another vendor refresh loop.
 
 The production worker has completed a refresh with no provider errors. After future deployments, verify the schedule and its execution history in Vercel. The official [Schedules CLI](https://vercel.com/docs/cli/schedules) supports `vercel schedules inspect catmonitor-refresh --json`, `vercel schedules invoke catmonitor-refresh`, and `vercel schedules executions list catmonitor-refresh --since 1h --json`. A successful build alone is not proof of a completed refresh.
 
 ## Notifications and boundaries
 
-Follow [the notification-monitor runbook](docs/notification-monitor.md) to configure an authorized external hourly monitor. Background email currently depends on the ChatGPT/Gmail monitor; the Vercel dashboard alone does not send email. A custom domain does not remove that dependency. The connected Gmail account is the destination; addresses and task identifiers are not embedded in source. The owner's email and in-app switches can independently pause future messages.
+The existing ChatGPT/Gmail care-alert automation is preserved. It reads `GET /api/catmonitor?view=alerts` through the owner’s authenticated Vercel connector against an immutable, platform-protected compatibility deployment. The private hourly worker refreshes the shared saved data; the monitor checks freshness before using that feed. The verified compatibility read returned a successful, fresh alert response. The established alert preferences, email destination and deduplication behavior remain in the private automation, and dashboard links point to the canonical custom hostname.
+
+Set `CATMONITOR_EXTERNAL_MONITOR_ENABLED=true` and `CATMONITOR_EXTERNAL_MONITOR_CHANNEL=vercel-protected-compatibility` only for this verified connection. Without the channel flag, an enabled legacy monitor behind the new application boundary is reported as `private_connection_required`. A configured or scheduled status is not proof that an individual email was delivered.
+
+This compatibility path still depends on ChatGPT/Gmail, retention of the protected deployment, and valid connector/storage credentials. Deleting that deployment or rotating required credentials can stop alerts; retarget and verify the monitor when making those changes. Its deployment URL, identifiers, account addresses and credentials are runtime configuration and are not included in the repository. The owner’s email and in-app switches can independently pause future messages. See [the notification-monitor runbook](docs/notification-monitor.md) for the general delivery workflow.
 
 All vendor actions are allowlisted. Accepted delivery, confirmed state and uncertain outcomes are distinct. Physical operations are not deployment smoke tests. Firmware installation, device removal, factory reset, sensor disabling, RFID rebinding and unverified emptying commands are not exposed. See [device-control scope](docs/device-controls.md).
 

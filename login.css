@@ -1,0 +1,135 @@
+:root {
+  color-scheme: dark;
+  --bg: #111b2a;
+  --paper: #1a283b;
+  --surface: #223247;
+  --ink: #f5f0e8;
+  --muted: #aab5c3;
+  --line: #304056;
+  --accent: #edb794;
+  --accent-ink: #34271f;
+  --accent-soft: #40372f;
+  --sage: #acd0bd;
+  --sage-soft: #2b403e;
+  --red: #e6a19b;
+  --halo: #283a4d;
+  --scene-shadow: #0c1421;
+  --shadow: 0 18px 54px #050c1a30, 0 3px 10px #050c1a0d;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f8f5f0;
+  --paper: #fffefa;
+  --surface: #f3f0e9;
+  --ink: #29374a;
+  --muted: #626d79;
+  --line: #e5e1d8;
+  --accent: #965a3c;
+  --accent-ink: #4b3023;
+  --accent-soft: #fae9dd;
+  --sage: #49715e;
+  --sage-soft: #eaf2e9;
+  --red: #a24f4b;
+  --halo: #efe5d6;
+  --scene-shadow: #d0c3af;
+  --shadow: 0 18px 54px #52432b0b, 0 3px 10px #52432b04;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+button { font: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+button:disabled { opacity: .5; cursor: wait; }
+h1, h2, p { margin: 0; }
+h1, h2, .brand strong { font-family: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.login-wrap { width: min(1160px, 100%); min-height: 100svh; margin: auto; padding: 28px 40px max(24px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { display: block; flex-shrink: 0; }
+.brand strong { display: block; font-size: 19px; font-weight: 720; letter-spacing: -.6px; }
+.brand span { display: block; font-size: 10px; color: var(--muted); margin-top: 2px; }
+.theme-switch { display: flex; gap: 2px; background: var(--paper); border: 1px solid var(--line); padding: 4px; border-radius: 15px; }
+.theme-switch button { min-height: 36px; padding: 6px 11px; background: transparent; border: 0; border-radius: 10px; font-size: 11px; font-weight: 650; color: var(--muted); }
+.theme-switch button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+.welcome-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: clamp(40px, 7vw, 94px); flex: 1; padding: 68px 0 48px; }
+.eyebrow { font-size: 12px; font-weight: 650; letter-spacing: .04em; color: var(--accent); }
+h1 { font-size: clamp(38px, 4.4vw, 54px); font-weight: 740; letter-spacing: -2px; line-height: 1.13; margin-top: 16px; }
+h1 span { color: var(--accent); }
+.welcome-intro { color: var(--muted); font-size: 15px; line-height: 1.75; margin-top: 23px; }
+.home-scene { display: block; width: min(430px, 100%); height: auto; margin: 22px 0 0; }
+.scene-halo { fill: var(--halo); }
+.scene-moon { fill: #dfcb9e; }
+.scene-stars { stroke: #b2bda9; stroke-width: 2; stroke-linecap: round; opacity: .65; }
+.scene-shadow { fill: var(--scene-shadow); opacity: .6; }
+.scene-cushion { fill: #86a994; }
+.scene-cushion-detail { stroke: #537b68; stroke-width: 2; stroke-linecap: round; opacity: .5; }
+.scene-sage-cat { fill: #a6b9c2; }
+.scene-sage-tail { fill: none; stroke: #7f9eae; stroke-width: 13; stroke-linecap: round; }
+.scene-apricot-cat { fill: #e8b18d; }
+.scene-apricot-tail { fill: none; stroke: #cc8d66; stroke-width: 12; stroke-linecap: round; }
+.scene-cat-ear { fill: #ca9791; }
+.scene-features { fill: none; stroke: #5d5a59; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.scene-heart { fill: #ba857c; }
+.scene-plant { fill: #91b2a1; stroke: #91b2a1; stroke-width: 2; stroke-linejoin: round; }
+.scene-plant .scene-pot { fill: #d6bc97; stroke: none; }
+.scene-caption { color: var(--muted); font-size: 11px; text-align: center; width: min(430px, 100%); margin-top: 8px; }
+.login-card { min-width: 0; padding: 37px 32px 30px; background: var(--paper); border: 1px solid var(--line); border-radius: 30px; box-shadow: var(--shadow); }
+.privacy-mark { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 19px; background: var(--sage-soft); color: var(--sage); margin-bottom: 23px; }
+.privacy-mark svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.card-eyebrow { color: var(--muted); font-size: 11px; }
+h2 { font-size: 32px; letter-spacing: -1.1px; font-weight: 720; line-height: 1.2; margin-top: 8px; }
+.login-intro { margin-top: 13px; color: var(--muted); font-size: 13px; line-height: 1.7; max-width: 300px; }
+.sign-in-controls { margin-top: 30px; min-height: 98px; display: flex; flex-direction: column; align-items: stretch; gap: 13px; }
+.google-button { width: 100%; min-height: 44px; display: flex; justify-content: center; }
+.google-button[aria-disabled="true"] { pointer-events: none; opacity: .6; }
+.login-status { color: var(--muted); font-size: 12px; line-height: 1.65; text-align: center; }
+.login-status.error { color: var(--red); }
+.sign-in-controls[aria-busy="true"] .login-status::before { content: ""; display: inline-block; width: 12px; height: 12px; vertical-align: -2px; margin-right: 8px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
+.retry-button { min-height: 44px; padding: 10px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 650; }
+.retry-button:hover { background: var(--accent-soft); }
+.privacy-note { border-top: 1px solid var(--line); margin-top: 26px; padding-top: 22px; display: flex; gap: 10px; align-items: flex-start; color: var(--muted); }
+.privacy-note svg { width: 17px; height: 17px; margin-top: 2px; flex-shrink: 0; fill: none; stroke: var(--sage); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.privacy-note p { font-size: 11px; line-height: 1.7; }
+.no-script { margin-top: 18px; padding: 14px; background: var(--surface); border-radius: 12px; color: var(--muted); font-size: 12px; }
+.page-footer { color: var(--muted); font-size: 11px; text-align: center; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 780px) {
+  .login-wrap { max-width: 600px; padding: 22px 25px 27px; }
+  .welcome-layout { grid-template-columns: 1fr; gap: 30px; padding: 42px 0 32px; }
+  .welcome-copy { text-align: center; }
+  h1 { font-size: 40px; letter-spacing: -1.5px; margin-top: 12px; }
+  .welcome-intro { margin-top: 17px; font-size: 13px; }
+  .home-scene { width: 250px; margin: 10px auto 0; }
+  .scene-caption { display: none; }
+  .login-card { padding: 28px; border-radius: 27px; }
+  .login-intro { max-width: none; }
+  .privacy-mark { width: 47px; height: 47px; border-radius: 16px; margin-bottom: 18px; }
+  .privacy-mark svg { width: 24px; height: 24px; }
+  .sign-in-controls { margin-top: 25px; min-height: 90px; }
+}
+@media (max-width: 440px) {
+  .login-wrap { padding: 18px 20px 24px; }
+  .brand { gap: 8px; }
+  .brand img { width: 34px; height: 34px; }
+  .brand strong { font-size: 16px; }
+  .brand span { font-size: 8.5px; }
+  .theme-switch { gap: 0; padding: 3px; border-radius: 12px; }
+  .theme-switch button { min-height: 34px; padding: 5px 7px; font-size: 10px; border-radius: 8px; }
+  .topbar { gap: 10px; }
+  .welcome-layout { padding-top: 35px; gap: 24px; }
+  h1 { font-size: 36px; letter-spacing: -1.3px; }
+  .home-scene { width: 210px; }
+  .login-card { padding: 25px 23px; }
+  h2 { font-size: 30px; }
+  .page-footer { font-size: 10px; }
+}
+@media (max-width: 359px) {
+  .topbar { flex-wrap: wrap; }
+  .theme-switch { margin-left: auto; }
+  .login-wrap { padding-right: 16px; padding-left: 16px; }
+  .login-card { padding-right: 20px; padding-left: 20px; }
+  h1 { font-size: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sign-in-controls[aria-busy="true"] .login-status::before { animation: none; }
+}

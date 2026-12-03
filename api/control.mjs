@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { withSession } from '../lib/access.mjs';
 
 const providers = {
   airpet: () => import('../lib/airpet-control.mjs'),
@@ -20,7 +21,7 @@ class RequestError extends Error {
 function writeHeaders(res) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('Vary', 'Origin');
+  res.setHeader('Vary', 'Cookie, Origin');
 }
 
 function sameOrigin(req) {
@@ -70,7 +71,7 @@ function publicError(error) {
   }, checkedAt: new Date().toISOString() } };
 }
 
-// Deployment authentication protects this route. The browser must additionally
+// Application sessions and deployment authentication protect this route. The browser must additionally
 // send an explicit same-origin JSON action; GET never calls performAction.
 // These maps coalesce duplicate requests within a warm process only. They are
 // not a distributed exactly-once guarantee. No action is automatically retried.
@@ -135,4 +136,4 @@ export function createHandler({ loadProvider = name => providers[name](), loadRe
   };
 }
 
-export default createHandler();
+export default withSession(createHandler());
